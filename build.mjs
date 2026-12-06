@@ -11,7 +11,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
 const cfg = JSON.parse(readFileSync(join(ROOT, "config.json"), "utf8"));
-const site = cfg.siteUrl.replace(/\/?$/, "/");
+// Свой домен: если в config.json задан customDomain, сайт живёт на нём, а в docs/ появляется файл CNAME для GitHub Pages.
+const site = (cfg.customDomain ? `https://${cfg.customDomain}/` : cfg.siteUrl).replace(/\/?$/, "/");
+// Основной рынок — США: английская версия помечается как en-US, у остальных — свой регион для превью ссылок.
+const LOCALE = { en: "en_US", ru: "ru_RU", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", tr: "tr_TR", id: "id_ID", hi: "hi_IN", ja: "ja_JP", ko: "ko_KR" };
 const all = Object.fromEntries(cfg.langs.map((l) => [l, JSON.parse(readFileSync(join(ROOT, "i18n", `${l}.json`), "utf8"))]));
 
 
@@ -46,7 +49,10 @@ function page(lang) {
     [t.s1t, t.s1x], [t.s2t, t.s2x], [t.s3t, t.s3x], [t.f5t, t.f5x], [t.f6t, t.f6x]
   ].map(([h, p], i) => `<li class="feature reveal"><span class="n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
 
-  const faq = [1, 2, 3, 4, 5].map((i) => `<details><summary>${esc(t[`q${i}`])}</summary><p>${esc(t[`a${i}`])}</p></details>`).join("");
+  // Вопросы q1…q9: дополнительные (q6+) есть не во всех языках — показываем только заполненные.
+  const qa = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((i) => t[`q${i}`] && t[`a${i}`]).map((i) => [t[`q${i}`], t[`a${i}`]]);
+  const faq = qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
 
   const langLinks = cfg.langs.map((l) => `<a href="${href(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(all[l].langName)}</a>`).join("");
   const alternates = cfg.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${site + pathOf(l)}">`).join("\n") +
@@ -64,7 +70,7 @@ function page(lang) {
   };
 
   return `<!doctype html>
-<html lang="${lang}" class="no-js">
+<html lang="${lang === "en" ? "en-US" : lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +79,8 @@ function page(lang) {
 <link rel="canonical" href="${url}">
 ${alternates}
 <meta property="og:type" content="website">
+<meta property="og:locale" content="${LOCALE[lang] || lang}">
+${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l] || l}">`).join("\n")}
 <meta property="og:site_name" content="Sightline">
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.description)}">
@@ -90,6 +98,7 @@ ${alternates}
 <script>document.documentElement.classList.remove("no-js")</script>
 <script src="${base}assets/site.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -223,6 +232,7 @@ mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
 writeFileSync(join(OUT, "privacy.html"), readFileSync(join(ROOT, "privacy.html"), "utf8").replaceAll("{{EMAIL}}", cfg.email));
 writeFileSync(join(OUT, ".nojekyll"), "");
+if (cfg.customDomain) writeFileSync(join(OUT, "CNAME"), cfg.customDomain + "\n");
 for (const l of cfg.langs) {
   const dir = join(OUT, pathOf(l));
   mkdirSync(dir, { recursive: true });
