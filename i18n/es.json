@@ -60,5 +60,7 @@
     "menuSubs": "Suscripciones",
     "menuYou": "Tú",
     "menuHelp": "Ayuda"
-  }
+  },
+  "addChrome": "Añadir a Chrome",
+  "scrollHint": "Desplázate y apaga el ruido"
 }

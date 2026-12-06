@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,15 +31,17 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox, Safari","description":"Masque les Shorts, recommandations et commentaires sur YouTube. Une page de recherche épurée au lieu du fil sans fin.","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>document.documentElement.classList.remove("no-js")</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"Masque les Shorts, recommandations et commentaires sur YouTube. Une page de recherche épurée au lieu du fil sans fin.","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../fr/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../fr/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <nav class="nav" aria-label="Sightline">
       <a href="#features">Fonctions</a>
       <a href="#privacy">Confidentialité</a>
@@ -55,26 +57,49 @@
 
 <main id="main">
   <section class="hero" id="get">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">Extension pour YouTube</p>
-        <h1>Regardez ce pour quoi vous êtes venu.</h1>
-        <p class="lead">Sightline masque les Shorts, les recommandations et le fil infini. YouTube redevient un outil : ouvrez, trouvez la vidéo, repartez.</p>
-        <div class="stores"><span class="store soon" aria-disabled="true">Chrome Web Store<small>Bientôt</small></span><span class="store soon" aria-disabled="true">Edge Add-ons<small>Bientôt</small></span><span class="store soon" aria-disabled="true">Firefox Add-ons<small>Bientôt</small></span><span class="store soon" aria-disabled="true">Mac App Store<small>Bientôt</small></span></div>
-        <p class="free">Gratuit · Sans compte · Sans pistage</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="disc"></span><span class="wedge"></span>
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></span></div>
-          <div class="site">
-            <div class="head"><span class="burger"></span><span class="logo"></span><span class="sp"></span><span class="create"></span><span class="avatar"></span></div>
-            <div class="homesearch">
-              <p class="q">Que voulez-vous regarder ?</p>
-              <div class="sbox"><span>Rechercher sur YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
-              <div class="quick"><span>Abonnements</span><span>Historique</span></div>
+    <div class="hero-bg" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="wedge"></span><span class="dot"></span></div>
+    <div class="wrap hero-copy">
+      <p class="kicker reveal">Extension pour YouTube</p>
+      <h1 class="reveal">Regardez ce pour quoi vous êtes venu.</h1>
+      <p class="lead reveal">Sightline masque les Shorts, les recommandations et le fil infini. YouTube redevient un outil : ouvrez, trouvez la vidéo, repartez.</p>
+      <div class="reveal"><a class="cta" href="#get">
+          <span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="cta-t">Ajouter à Chrome<small>Chrome Web Store · Bientôt</small></span>
+        </a></div>
+      <p class="free reveal">Gratuit · Sans compte · Sans pistage</p>
+    </div>
+  </section>
+
+  <section class="scrolly" aria-label="YouTube sans le fil infini">
+    <div class="stage">
+      <p class="hint"><span>Faites défiler et coupez le bruit</span><i aria-hidden="true"></i></p>
+      <div class="stage-in" aria-hidden="true">
+        <div class="win yt">
+          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></span></div>
+          <div class="yt-head"><span class="burger"></span><span class="logo"></span><span class="ysearch"><span></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></span><span class="bell"><b class="badge">9+</b></span><span class="create"></span><span class="avatar"></span></div>
+          <div class="yt-body">
+            <div class="side"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it sb-shorts"><i></i><em>Shorts</em></span><span class="junk"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span></span></div>
+            <div class="main">
+              <div class="chips"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="promo"><span class="pi"></span><span class="pl"><span></span><span class="s"></span></span><span class="pb"></span></div>
+              <div class="shorts"><p><i></i>Shorts</p><div class="row"><div class="sh c5"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c2"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c7"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c1"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c8"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c3"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c6"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c4"><span class="sl"><span></span><span class="s"></span></span></div></div></div>
+              <div class="feed"><div class="card" style="--i:0"><div class="th c1"><b>12:04</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:1"><div class="th c2"><b class="live">LIVE</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:2"><div class="th c3"><b>8:31</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:3"><div class="th c4"><b>45:10</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:4"><div class="th c5"><b>3:07</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:5"><div class="th c6"><b>19:22</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:6"><div class="th c7"><b></b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:7"><div class="th c8"><b>1:02:44</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div></div>
+              <div class="calm">
+                <p class="q">Que voulez-vous regarder ?</p>
+                <div class="sbox"><span>Rechercher sur YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
+                <div class="quick"><span>Abonnements</span><span>Historique</span></div>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="pp mini">
+          <div class="pp-top"><div><b>Sightline</b><small>for YouTube</small></div><span class="sw lg"></span></div>
+          <div class="pp-card">
+            <div class="rw t1">Shorts<span class="sw"></span></div>
+            <div class="rw t2">Sections de menu superflues et promos<span class="sw"></span></div>
+            <div class="rw t3">Recommandations et lecture automatique<span class="sw"></span></div>
+          </div>
+          <div class="pp-card"><h3>Page d’accueil</h3><div class="seg"><i class="knob"></i><span class="o1">Recherche</span><span>Abonnements</span><span class="o3">Fil</span></div></div>
         </div>
       </div>
     </div>
@@ -83,7 +108,7 @@
   <section class="features" id="features">
     <div class="wrap">
       <h2>Tout ce qui vous retient — disparu</h2>
-      <ul class="grid"><li class="feature"><span class="n">01</span><h3>YouTube sans le fil infini</h3><p>Le fil laisse place à une page de recherche calme. Ouvrez, trouvez votre vidéo, repartez.</p></li><li class="feature"><span class="n">02</span><h3>Pas de Shorts. Nulle part.</h3><p>Masqués sur l’accueil, dans la recherche et sur les chaînes. Les liens Shorts s’ouvrent dans le lecteur normal.</p></li><li class="feature"><span class="n">03</span><h3>Juste la vidéo</h3><p>Ni recommandations, ni écrans de fin, ni lecture automatique. Ni commentaires, si vous voulez.</p></li><li class="feature"><span class="n">04</span><h3>Une barre du haut apaisée</h3><p>Sur l’accueil, seuls le logo, Créer et votre profil restent.</p></li><li class="feature"><span class="n">05</span><h3>Votre menu latéral</h3><p>Gardez seulement les sections utiles. Par défaut : Accueil et Vous.</p></li></ul>
+      <ul class="grid"><li class="feature reveal"><span class="n">01</span><h3>YouTube sans le fil infini</h3><p>Le fil laisse place à une page de recherche calme. Ouvrez, trouvez votre vidéo, repartez.</p></li><li class="feature reveal"><span class="n">02</span><h3>Pas de Shorts. Nulle part.</h3><p>Masqués sur l’accueil, dans la recherche et sur les chaînes. Les liens Shorts s’ouvrent dans le lecteur normal.</p></li><li class="feature reveal"><span class="n">03</span><h3>Juste la vidéo</h3><p>Ni recommandations, ni écrans de fin, ni lecture automatique. Ni commentaires, si vous voulez.</p></li><li class="feature reveal"><span class="n">04</span><h3>Une barre du haut apaisée</h3><p>Sur l’accueil, seuls le logo, Créer et votre profil restent.</p></li><li class="feature reveal"><span class="n">05</span><h3>Votre menu latéral</h3><p>Gardez seulement les sections utiles. Par défaut : Accueil et Vous.</p></li></ul>
     </div>
   </section>
 
@@ -109,7 +134,7 @@
 
   <section class="privacy" id="privacy">
     <div class="wrap privacy-in">
-      <div class="big"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></div>
+      <div class="big" data-par="-0.12"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></div>
       <div>
         <h2>Privé par conception</h2>
         <p class="lead">Pas de compte, pas d’analyse, pas de serveur. Vos réglages restent dans le navigateur.</p>
@@ -129,7 +154,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="../fr/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../fr/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <p>Sightline est un projet indépendant, sans lien avec YouTube ni Google.</p>
     <nav class="foot-links" aria-label="Politique de confidentialité">
       <a href="../privacy.html">Politique de confidentialité</a>

@@ -60,5 +60,7 @@
     "menuSubs": "Inscrições",
     "menuYou": "Você",
     "menuHelp": "Ajuda"
-  }
+  },
+  "addChrome": "Usar no Chrome",
+  "scrollHint": "Role a página e desligue o ruído"
 }

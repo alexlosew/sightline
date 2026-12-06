@@ -60,5 +60,7 @@
     "menuSubs": "登録チャンネル",
     "menuYou": "マイページ",
     "menuHelp": "ヘルプ"
-  }
+  },
+  "addChrome": "Chromeに追加",
+  "scrollHint": "スクロールして、ノイズをオフに"
 }

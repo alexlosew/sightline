@@ -60,5 +60,7 @@
     "menuSubs": "Abonelikler",
     "menuYou": "Siz",
     "menuHelp": "Yardım"
-  }
+  },
+  "addChrome": "Chrome'a ekle",
+  "scrollHint": "Kaydır ve gürültüyü kapat"
 }

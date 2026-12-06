@@ -14,16 +14,11 @@ const cfg = JSON.parse(readFileSync(join(ROOT, "config.json"), "utf8"));
 const site = cfg.siteUrl.replace(/\/?$/, "/");
 const all = Object.fromEntries(cfg.langs.map((l) => [l, JSON.parse(readFileSync(join(ROOT, "i18n", `${l}.json`), "utf8"))]));
 
-const STORES = [
-  ["chrome", "Chrome Web Store"],
-  ["edge", "Edge Add-ons"],
-  ["firefox", "Firefox Add-ons"],
-  ["safari", "Mac App Store"]
-];
 
-const ICON = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg>';
-const ICON_LIGHT = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg>';
+const ICON = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
+const ICON_LIGHT = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,13 +31,20 @@ function page(lang) {
   const href = (l) => base + pathOf(l);
   const url = site + pathOf(lang);
 
-  const stores = STORES.map(([id, name]) => cfg.stores[id]
-    ? `<a class="store" href="${esc(cfg.stores[id])}" rel="noopener">${name}<small>${esc(t.get)}</small></a>`
-    : `<span class="store soon" aria-disabled="true">${name}<small>${esc(t.soon)}</small></span>`).join("");
+  const chromeUrl = cfg.stores.chrome || "#get";
+  const cta = `<a class="cta" href="${esc(chromeUrl)}"${cfg.stores.chrome ? ' rel="noopener"' : ""}>
+          <span class="cta-ic" aria-hidden="true">${PLUS}</span>
+          <span class="cta-t">${esc(t.addChrome)}<small>Chrome Web Store${cfg.stores.chrome ? "" : " · " + esc(t.soon)}</small></span>
+        </a>`;
+
+  // Захламлённая «главная видеосайта» для блока с прокруткой.
+  const thumbs = [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => `<div class="card" style="--i:${i}"><div class="th c${n}">${n === 2 ? '<b class="live">LIVE</b>' : `<b>${["12:04", "", "8:31", "45:10", "3:07", "19:22", "", "1:02:44"][i]}</b>`}${n % 3 === 0 ? '<i class="burst"></i>' : ""}</div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div>`).join("");
+  const shorts = [5, 2, 7, 1, 8, 3, 6, 4].map((n) => `<div class="sh c${n}"><span class="sl"><span></span><span class="s"></span></span></div>`).join("");
+  const sideItems = (n, cls) => Array.from({ length: n }, () => `<span class="${cls}"><i></i><em></em></span>`).join("");
 
   const features = [
     [t.s1t, t.s1x], [t.s2t, t.s2x], [t.s3t, t.s3x], [t.f5t, t.f5x], [t.f6t, t.f6x]
-  ].map(([h, p], i) => `<li class="feature"><span class="n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+  ].map(([h, p], i) => `<li class="feature reveal"><span class="n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
 
   const faq = [1, 2, 3, 4, 5].map((i) => `<details><summary>${esc(t[`q${i}`])}</summary><p>${esc(t[`a${i}`])}</p></details>`).join("");
 
@@ -55,14 +57,14 @@ function page(lang) {
     "@type": "SoftwareApplication",
     name: "Sightline",
     applicationCategory: "BrowserApplication",
-    operatingSystem: "Chrome, Edge, Firefox, Safari",
+    operatingSystem: "Chrome",
     description: t.description,
     inLanguage: lang,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
   };
 
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,8 +85,10 @@ ${alternates}
 <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}assets/styles.css">
+<script>document.documentElement.classList.remove("no-js")</script>
+<script src="${base}assets/site.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -101,32 +105,52 @@ ${alternates}
       <summary aria-label="${esc(t.lang)}">${GLOBE}<span>${esc(t.langName)}</span></summary>
       <div class="menu">${langLinks}</div>
     </details>
-    <a class="btn small" href="#get">${esc(t.get)}</a>
+    <a class="btn small" href="${esc(chromeUrl)}">${esc(t.get)}</a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="get">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">${esc(t.kicker)}</p>
-        <h1>${esc(t.tag)}</h1>
-        <p class="lead">${esc(t.hero)}</p>
-        <div class="stores">${stores}</div>
-        <p class="free">${esc(t.free)}</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="disc"></span><span class="wedge"></span>
-        <div class="win">
+    <div class="hero-bg" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="wedge"></span><span class="dot"></span></div>
+    <div class="wrap hero-copy">
+      <p class="kicker reveal">${esc(t.kicker)}</p>
+      <h1 class="reveal">${esc(t.tag)}</h1>
+      <p class="lead reveal">${esc(t.hero)}</p>
+      <div class="reveal">${cta}</div>
+      <p class="free reveal">${esc(t.free)}</p>
+    </div>
+  </section>
+
+  <section class="scrolly" aria-label="${esc(t.s1t)}">
+    <div class="stage">
+      <p class="hint"><span>${esc(t.scrollHint)}</span><i aria-hidden="true"></i></p>
+      <div class="stage-in" aria-hidden="true">
+        <div class="win yt">
           <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext">${ICON}</span></div>
-          <div class="site">
-            <div class="head"><span class="burger"></span><span class="logo"></span><span class="sp"></span><span class="create"></span><span class="avatar"></span></div>
-            <div class="homesearch">
-              <p class="q">${esc(u.homeHeading)}</p>
-              <div class="sbox"><span>${esc(u.searchPlaceholder)}</span><b>${SEARCH}</b></div>
-              <div class="quick"><span>${esc(u.linkSubs)}</span><span>${esc(u.linkHistory)}</span></div>
+          <div class="yt-head"><span class="burger"></span><span class="logo"></span><span class="ysearch"><span></span><b>${SEARCH}</b></span><span class="bell"><b class="badge">9+</b></span><span class="create"></span><span class="avatar"></span></div>
+          <div class="yt-body">
+            <div class="side">${sideItems(3, "it")}<span class="it sb-shorts"><i></i><em>Shorts</em></span><span class="junk">${sideItems(9, "it")}</span></div>
+            <div class="main">
+              <div class="chips">${Array.from({ length: 9 }, (_, i) => `<span${i === 0 ? ' class="on"' : ""}></span>`).join("")}</div>
+              <div class="promo"><span class="pi"></span><span class="pl"><span></span><span class="s"></span></span><span class="pb"></span></div>
+              <div class="shorts"><p><i></i>Shorts</p><div class="row">${shorts}</div></div>
+              <div class="feed">${thumbs}</div>
+              <div class="calm">
+                <p class="q">${esc(u.homeHeading)}</p>
+                <div class="sbox"><span>${esc(u.searchPlaceholder)}</span><b>${SEARCH}</b></div>
+                <div class="quick"><span>${esc(u.linkSubs)}</span><span>${esc(u.linkHistory)}</span></div>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="pp mini">
+          <div class="pp-top"><div><b>Sightline</b><small>for YouTube</small></div><span class="sw lg"></span></div>
+          <div class="pp-card">
+            <div class="rw t1">${esc(u.hideShorts)}<span class="sw"></span></div>
+            <div class="rw t2">${esc(u.hideJunk)}<span class="sw"></span></div>
+            <div class="rw t3">${esc(u.hideRelated)}<span class="sw"></span></div>
+          </div>
+          <div class="pp-card"><h3>${esc(u.homeTitle)}</h3><div class="seg"><i class="knob"></i><span class="o1">${esc(u.homeSearchShort)}</span><span>${esc(u.homeSubsShort)}</span><span class="o3">${esc(u.homeFeedShort)}</span></div></div>
         </div>
       </div>
     </div>
@@ -161,7 +185,7 @@ ${alternates}
 
   <section class="privacy" id="privacy">
     <div class="wrap privacy-in">
-      <div class="big">${ICON_LIGHT}</div>
+      <div class="big" data-par="-0.12">${ICON_LIGHT}</div>
       <div>
         <h2>${esc(t.s5t)}</h2>
         <p class="lead">${esc(t.s5x)}</p>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,15 +31,17 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox, Safari","description":"YouTube पर Shorts, सुझाव और टिप्पणियाँ छिपाएँ। अंतहीन फ़ीड की जगह साफ़ खोज पेज।","inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>document.documentElement.classList.remove("no-js")</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"YouTube पर Shorts, सुझाव और टिप्पणियाँ छिपाएँ। अंतहीन फ़ीड की जगह साफ़ खोज पेज।","inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../hi/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../hi/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <nav class="nav" aria-label="Sightline">
       <a href="#features">सुविधाएँ</a>
       <a href="#privacy">गोपनीयता</a>
@@ -55,26 +57,49 @@
 
 <main id="main">
   <section class="hero" id="get">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">YouTube के लिए ब्राउज़र एक्सटेंशन</p>
-        <h1>वही देखें जिसके लिए आए हैं।</h1>
-        <p class="lead">Sightline Shorts, सुझाव और अंतहीन फ़ीड छिपाता है। YouTube फिर से एक औज़ार बन जाता है: खोलें, वीडियो ढूँढें, बंद करें।</p>
-        <div class="stores"><span class="store soon" aria-disabled="true">Chrome Web Store<small>जल्द आ रहा है</small></span><span class="store soon" aria-disabled="true">Edge Add-ons<small>जल्द आ रहा है</small></span><span class="store soon" aria-disabled="true">Firefox Add-ons<small>जल्द आ रहा है</small></span><span class="store soon" aria-disabled="true">Mac App Store<small>जल्द आ रहा है</small></span></div>
-        <p class="free">मुफ़्त · बिना अकाउंट · बिना ट्रैकिंग</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="disc"></span><span class="wedge"></span>
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></span></div>
-          <div class="site">
-            <div class="head"><span class="burger"></span><span class="logo"></span><span class="sp"></span><span class="create"></span><span class="avatar"></span></div>
-            <div class="homesearch">
-              <p class="q">आप क्या देखना चाहते हैं?</p>
-              <div class="sbox"><span>YouTube पर खोजें</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
-              <div class="quick"><span>सदस्यताएँ</span><span>इतिहास</span></div>
+    <div class="hero-bg" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="wedge"></span><span class="dot"></span></div>
+    <div class="wrap hero-copy">
+      <p class="kicker reveal">YouTube के लिए ब्राउज़र एक्सटेंशन</p>
+      <h1 class="reveal">वही देखें जिसके लिए आए हैं।</h1>
+      <p class="lead reveal">Sightline Shorts, सुझाव और अंतहीन फ़ीड छिपाता है। YouTube फिर से एक औज़ार बन जाता है: खोलें, वीडियो ढूँढें, बंद करें।</p>
+      <div class="reveal"><a class="cta" href="#get">
+          <span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="cta-t">Chrome में जोड़ें<small>Chrome Web Store · जल्द आ रहा है</small></span>
+        </a></div>
+      <p class="free reveal">मुफ़्त · बिना अकाउंट · बिना ट्रैकिंग</p>
+    </div>
+  </section>
+
+  <section class="scrolly" aria-label="बिना अंतहीन फ़ीड के YouTube">
+    <div class="stage">
+      <p class="hint"><span>स्क्रॉल करें — और शोर बंद करें</span><i aria-hidden="true"></i></p>
+      <div class="stage-in" aria-hidden="true">
+        <div class="win yt">
+          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></span></div>
+          <div class="yt-head"><span class="burger"></span><span class="logo"></span><span class="ysearch"><span></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></span><span class="bell"><b class="badge">9+</b></span><span class="create"></span><span class="avatar"></span></div>
+          <div class="yt-body">
+            <div class="side"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it sb-shorts"><i></i><em>Shorts</em></span><span class="junk"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span></span></div>
+            <div class="main">
+              <div class="chips"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="promo"><span class="pi"></span><span class="pl"><span></span><span class="s"></span></span><span class="pb"></span></div>
+              <div class="shorts"><p><i></i>Shorts</p><div class="row"><div class="sh c5"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c2"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c7"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c1"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c8"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c3"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c6"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c4"><span class="sl"><span></span><span class="s"></span></span></div></div></div>
+              <div class="feed"><div class="card" style="--i:0"><div class="th c1"><b>12:04</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:1"><div class="th c2"><b class="live">LIVE</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:2"><div class="th c3"><b>8:31</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:3"><div class="th c4"><b>45:10</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:4"><div class="th c5"><b>3:07</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:5"><div class="th c6"><b>19:22</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:6"><div class="th c7"><b></b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:7"><div class="th c8"><b>1:02:44</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div></div>
+              <div class="calm">
+                <p class="q">आप क्या देखना चाहते हैं?</p>
+                <div class="sbox"><span>YouTube पर खोजें</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
+                <div class="quick"><span>सदस्यताएँ</span><span>इतिहास</span></div>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="pp mini">
+          <div class="pp-top"><div><b>Sightline</b><small>for YouTube</small></div><span class="sw lg"></span></div>
+          <div class="pp-card">
+            <div class="rw t1">Shorts<span class="sw"></span></div>
+            <div class="rw t2">मेन्यू के फ़ालतू सेक्शन और प्रोमो<span class="sw"></span></div>
+            <div class="rw t3">सुझाव और ऑटोप्ले<span class="sw"></span></div>
+          </div>
+          <div class="pp-card"><h3>होम पेज</h3><div class="seg"><i class="knob"></i><span class="o1">खोज</span><span>सदस्यताएँ</span><span class="o3">फ़ीड</span></div></div>
         </div>
       </div>
     </div>
@@ -83,7 +108,7 @@
   <section class="features" id="features">
     <div class="wrap">
       <h2>जो कुछ भी आपको खींचता है — हटा</h2>
-      <ul class="grid"><li class="feature"><span class="n">01</span><h3>बिना अंतहीन फ़ीड के YouTube</h3><p>फ़ीड की जगह एक शांत सर्च पेज। खोलें, वीडियो ढूँढें, बंद करें।</p></li><li class="feature"><span class="n">02</span><h3>Shorts नहीं। कहीं भी नहीं।</h3><p>होम, सर्च और चैनलों से छिपे। Shorts लिंक सामान्य प्लेयर में खुलते हैं।</p></li><li class="feature"><span class="n">03</span><h3>सिर्फ़ वीडियो</h3><p>न सुझाव, न एंड स्क्रीन, न ऑटोप्ले। चाहें तो कमेंट भी छिपाएँ।</p></li><li class="feature"><span class="n">04</span><h3>शांत टॉप बार</h3><p>होम पेज पर सिर्फ़ लोगो, बनाएँ और आपकी प्रोफ़ाइल रहती है।</p></li><li class="feature"><span class="n">05</span><h3>आपका साइड मेनू</h3><p>सिर्फ़ ज़रूरी सेक्शन रखें। डिफ़ॉल्ट: होम और आप।</p></li></ul>
+      <ul class="grid"><li class="feature reveal"><span class="n">01</span><h3>बिना अंतहीन फ़ीड के YouTube</h3><p>फ़ीड की जगह एक शांत सर्च पेज। खोलें, वीडियो ढूँढें, बंद करें।</p></li><li class="feature reveal"><span class="n">02</span><h3>Shorts नहीं। कहीं भी नहीं।</h3><p>होम, सर्च और चैनलों से छिपे। Shorts लिंक सामान्य प्लेयर में खुलते हैं।</p></li><li class="feature reveal"><span class="n">03</span><h3>सिर्फ़ वीडियो</h3><p>न सुझाव, न एंड स्क्रीन, न ऑटोप्ले। चाहें तो कमेंट भी छिपाएँ।</p></li><li class="feature reveal"><span class="n">04</span><h3>शांत टॉप बार</h3><p>होम पेज पर सिर्फ़ लोगो, बनाएँ और आपकी प्रोफ़ाइल रहती है।</p></li><li class="feature reveal"><span class="n">05</span><h3>आपका साइड मेनू</h3><p>सिर्फ़ ज़रूरी सेक्शन रखें। डिफ़ॉल्ट: होम और आप।</p></li></ul>
     </div>
   </section>
 
@@ -109,7 +134,7 @@
 
   <section class="privacy" id="privacy">
     <div class="wrap privacy-in">
-      <div class="big"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></div>
+      <div class="big" data-par="-0.12"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></div>
       <div>
         <h2>निजता डिज़ाइन से</h2>
         <p class="lead">न अकाउंट, न एनालिटिक्स, न सर्वर। आपकी सेटिंग्स ब्राउज़र से बाहर नहीं जातीं।</p>
@@ -129,7 +154,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="../hi/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../hi/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <p>Sightline एक स्वतंत्र प्रोजेक्ट है और YouTube या Google से जुड़ा नहीं है।</p>
     <nav class="foot-links" aria-label="गोपनीयता नीति">
       <a href="../privacy.html">गोपनीयता नीति</a>

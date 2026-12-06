@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,15 +31,17 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox, Safari","description":"Blendet Shorts, Empfehlungen und Kommentare auf YouTube aus. Eine klare Suchseite statt endlosem Feed.","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>document.documentElement.classList.remove("no-js")</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sightline","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"Blendet Shorts, Empfehlungen und Kommentare auf YouTube aus. Eine klare Suchseite statt endlosem Feed.","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../de/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../de/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <nav class="nav" aria-label="Sightline">
       <a href="#features">Funktionen</a>
       <a href="#privacy">Datenschutz</a>
@@ -55,26 +57,49 @@
 
 <main id="main">
   <section class="hero" id="get">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">Browser-Erweiterung für YouTube</p>
-        <h1>Schau nur, wofür du gekommen bist.</h1>
-        <p class="lead">Sightline blendet Shorts, Empfehlungen und den endlosen Feed aus. YouTube wird wieder zum Werkzeug: öffnen, Video finden, fertig.</p>
-        <div class="stores"><span class="store soon" aria-disabled="true">Chrome Web Store<small>Bald verfügbar</small></span><span class="store soon" aria-disabled="true">Edge Add-ons<small>Bald verfügbar</small></span><span class="store soon" aria-disabled="true">Firefox Add-ons<small>Bald verfügbar</small></span><span class="store soon" aria-disabled="true">Mac App Store<small>Bald verfügbar</small></span></div>
-        <p class="free">Kostenlos · Kein Konto · Kein Tracking</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="disc"></span><span class="wedge"></span>
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#141414"/><circle cx="78" cy="64" r="32" fill="#F4F1EA"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></span></div>
-          <div class="site">
-            <div class="head"><span class="burger"></span><span class="logo"></span><span class="sp"></span><span class="create"></span><span class="avatar"></span></div>
-            <div class="homesearch">
-              <p class="q">Was möchtest du ansehen?</p>
-              <div class="sbox"><span>Auf YouTube suchen</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
-              <div class="quick"><span>Abos</span><span>Verlauf</span></div>
+    <div class="hero-bg" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="wedge"></span><span class="dot"></span></div>
+    <div class="wrap hero-copy">
+      <p class="kicker reveal">Browser-Erweiterung für YouTube</p>
+      <h1 class="reveal">Schau nur, wofür du gekommen bist.</h1>
+      <p class="lead reveal">Sightline blendet Shorts, Empfehlungen und den endlosen Feed aus. YouTube wird wieder zum Werkzeug: öffnen, Video finden, fertig.</p>
+      <div class="reveal"><a class="cta" href="#get">
+          <span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="cta-t">Zu Chrome hinzufügen<small>Chrome Web Store · Bald verfügbar</small></span>
+        </a></div>
+      <p class="free reveal">Kostenlos · Kein Konto · Kein Tracking</p>
+    </div>
+  </section>
+
+  <section class="scrolly" aria-label="YouTube ohne endlosen Feed">
+    <div class="stage">
+      <p class="hint"><span>Scrolle – und schalte den Lärm ab</span><i aria-hidden="true"></i></p>
+      <div class="stage-in" aria-hidden="true">
+        <div class="win yt">
+          <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="ext"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></span></div>
+          <div class="yt-head"><span class="burger"></span><span class="logo"></span><span class="ysearch"><span></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></span><span class="bell"><b class="badge">9+</b></span><span class="create"></span><span class="avatar"></span></div>
+          <div class="yt-body">
+            <div class="side"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it sb-shorts"><i></i><em>Shorts</em></span><span class="junk"><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span><span class="it"><i></i><em></em></span></span></div>
+            <div class="main">
+              <div class="chips"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="promo"><span class="pi"></span><span class="pl"><span></span><span class="s"></span></span><span class="pb"></span></div>
+              <div class="shorts"><p><i></i>Shorts</p><div class="row"><div class="sh c5"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c2"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c7"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c1"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c8"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c3"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c6"><span class="sl"><span></span><span class="s"></span></span></div><div class="sh c4"><span class="sl"><span></span><span class="s"></span></span></div></div></div>
+              <div class="feed"><div class="card" style="--i:0"><div class="th c1"><b>12:04</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:1"><div class="th c2"><b class="live">LIVE</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:2"><div class="th c3"><b>8:31</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:3"><div class="th c4"><b>45:10</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:4"><div class="th c5"><b>3:07</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:5"><div class="th c6"><b>19:22</b><i class="burst"></i></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:6"><div class="th c7"><b></b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div><div class="card" style="--i:7"><div class="th c8"><b>1:02:44</b></div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div></div>
+              <div class="calm">
+                <p class="q">Was möchtest du ansehen?</p>
+                <div class="sbox"><span>Auf YouTube suchen</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></b></div>
+                <div class="quick"><span>Abos</span><span>Verlauf</span></div>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="pp mini">
+          <div class="pp-top"><div><b>Sightline</b><small>for YouTube</small></div><span class="sw lg"></span></div>
+          <div class="pp-card">
+            <div class="rw t1">Shorts<span class="sw"></span></div>
+            <div class="rw t2">Überflüssige Menübereiche und Werbung<span class="sw"></span></div>
+            <div class="rw t3">Empfehlungen und Autoplay<span class="sw"></span></div>
+          </div>
+          <div class="pp-card"><h3>Startseite</h3><div class="seg"><i class="knob"></i><span class="o1">Suche</span><span>Abos</span><span class="o3">Feed</span></div></div>
         </div>
       </div>
     </div>
@@ -83,7 +108,7 @@
   <section class="features" id="features">
     <div class="wrap">
       <h2>Alles, was dich festhält – weg</h2>
-      <ul class="grid"><li class="feature"><span class="n">01</span><h3>YouTube ohne endlosen Feed</h3><p>Statt des Feeds eine ruhige Suchseite. Öffnen, Video finden, fertig.</p></li><li class="feature"><span class="n">02</span><h3>Keine Shorts. Nirgends.</h3><p>Ausgeblendet auf der Startseite, in der Suche und auf Kanälen. Shorts-Links öffnen im normalen Player.</p></li><li class="feature"><span class="n">03</span><h3>Nur das Video</h3><p>Keine Empfehlungen, Endcards oder Autoplay. Auf Wunsch auch keine Kommentare.</p></li><li class="feature"><span class="n">04</span><h3>Eine ruhige obere Leiste</h3><p>Auf der Startseite bleiben nur Logo, Erstellen und dein Profil.</p></li><li class="feature"><span class="n">05</span><h3>Dein Seitenmenü</h3><p>Behalte nur die Bereiche, die du brauchst. Standard: Startseite und Du.</p></li></ul>
+      <ul class="grid"><li class="feature reveal"><span class="n">01</span><h3>YouTube ohne endlosen Feed</h3><p>Statt des Feeds eine ruhige Suchseite. Öffnen, Video finden, fertig.</p></li><li class="feature reveal"><span class="n">02</span><h3>Keine Shorts. Nirgends.</h3><p>Ausgeblendet auf der Startseite, in der Suche und auf Kanälen. Shorts-Links öffnen im normalen Player.</p></li><li class="feature reveal"><span class="n">03</span><h3>Nur das Video</h3><p>Keine Empfehlungen, Endcards oder Autoplay. Auf Wunsch auch keine Kommentare.</p></li><li class="feature reveal"><span class="n">04</span><h3>Eine ruhige obere Leiste</h3><p>Auf der Startseite bleiben nur Logo, Erstellen und dein Profil.</p></li><li class="feature reveal"><span class="n">05</span><h3>Dein Seitenmenü</h3><p>Behalte nur die Bereiche, die du brauchst. Standard: Startseite und Du.</p></li></ul>
     </div>
   </section>
 
@@ -109,7 +134,7 @@
 
   <section class="privacy" id="privacy">
     <div class="wrap privacy-in">
-      <div class="big"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg></div>
+      <div class="big" data-par="-0.12"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg></div>
       <div>
         <h2>Privat von Grund auf</h2>
         <p class="lead">Kein Konto, keine Analyse, kein Server. Deine Einstellungen bleiben im Browser.</p>
@@ -129,7 +154,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="../de/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#F4F1EA"/><circle cx="78" cy="64" r="32" fill="#141414"/><polygon points="12,42 12,86 84,64" fill="#F0563C"/></svg><span>Sightline</span></a>
+    <a class="brand" href="../de/"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg><span>Sightline</span></a>
     <p>Sightline ist ein unabhängiges Projekt und steht in keiner Verbindung zu YouTube oder Google.</p>
     <nav class="foot-links" aria-label="Datenschutzerklärung">
       <a href="../privacy.html">Datenschutzerklärung</a>
