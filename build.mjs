@@ -190,7 +190,7 @@ ${alternates}
         <h2>${esc(t.s5t)}</h2>
         <p class="lead">${esc(t.s5x)}</p>
         <h3>${esc(t.langs)}</h3>
-        <div class="chips">${langLinks}</div>
+        <div class="lang-chips">${langLinks}</div>
       </div>
     </div>
   </section>
