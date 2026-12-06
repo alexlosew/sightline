@@ -1,0 +1,12 @@
+{
+  "siteUrl": "https://USERNAME.github.io/sightline/",
+  "email": "oleksiiloseff@gmail.com",
+  "defaultLang": "en",
+  "langs": ["en", "ru", "es", "pt", "de", "fr", "tr", "id", "hi", "ja", "ko"],
+  "stores": {
+    "chrome": null,
+    "edge": null,
+    "firefox": null,
+    "safari": null
+  }
+}

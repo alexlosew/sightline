@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Sightline: коралловый клин пробивает круг (по мотивам конструктивизма). -->
+  <rect width="128" height="128" rx="28" fill="#141414"/>
+  <circle cx="78" cy="64" r="32" fill="#F4F1EA"/>
+  <polygon points="12,42 12,86 84,64" fill="#F0563C"/>
+</svg>
