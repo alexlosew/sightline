@@ -61,27 +61,22 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- первый экран: всё по центру, одна яркая кнопка ---------- */
 .hero { position: relative; padding: clamp(24px, 5vh, 72px) 0 clamp(12px, 2.4vh, 28px); overflow: hidden; text-align: center; isolation: isolate; }
 .hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; }
-.kicker { font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral-ink); }
 .hero h1 { margin-top: 16px; max-width: 11em; font-size: clamp(40px, min(7vw, 9vh), 100px); line-height: 0.94; font-weight: 800; letter-spacing: -0.05em; }
 .lead { margin-top: 22px; font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
 .hero .lead { margin-top: clamp(16px, 2.6vh, 28px); font-size: clamp(18px, 2vw, 22px); max-width: 38em; }
+/* кнопки магазинов: Chrome — главная, остальные с тегом «Скоро» */
+.stores { margin-top: clamp(22px, 3.6vh, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; max-width: 860px; }
+.store { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 10px 22px 10px 18px; border: 1.5px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, 0.55); color: var(--ink); font: 600 16px/1.2 var(--text); text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s; }
+.store svg { width: 22px; height: 22px; flex: none; }
+.store.primary { border-color: var(--coral); background: var(--coral); color: #fff; box-shadow: 0 14px 36px rgba(240, 86, 60, 0.38), inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.store.primary:hover { color: #fff; background: #E9482D; transform: translateY(-2px); box-shadow: 0 20px 44px rgba(240, 86, 60, 0.46), inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.store.soon { color: var(--ink-2); cursor: default; }
+.store.soon svg { opacity: 0.75; }
+.store em { position: absolute; top: -10px; right: -8px; padding: 4px 8px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 11px/1 var(--text); font-style: normal; letter-spacing: 0.02em; white-space: nowrap; }
 .free { margin-top: clamp(10px, 1.8vh, 18px); font-size: 15px; color: var(--muted); }
 
-.cta { margin-top: clamp(22px, 3.6vh, 40px); display: inline-flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 34px 12px 14px; border-radius: 40px; background: var(--coral); color: #fff; text-decoration: none; text-align: left; box-shadow: 0 18px 44px rgba(240, 86, 60, 0.42), inset 0 -3px 0 rgba(0, 0, 0, 0.12); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s; }
-.cta:hover { color: #fff; background: #E9482D; transform: translateY(-3px); box-shadow: 0 26px 56px rgba(240, 86, 60, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
-.cta:active { transform: translateY(0); }
-.cta-ic { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-.cta-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; }
-.cta-t { display: flex; flex-direction: column; font: 800 22px/1.1 var(--display); letter-spacing: -0.02em; }
-.cta-t small { margin-top: 4px; font: 500 13px/1.2 var(--text); letter-spacing: 0; color: rgba(255, 255, 255, 0.88); }
 
 /* фон с параллаксом: клин летит в круг */
-.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero-bg > * { position: absolute; will-change: transform; }
-.hero-bg .disc { width: 620px; height: 620px; right: -220px; top: -160px; border-radius: 50%; background: var(--paper-2); transform: translate3d(0, calc(var(--sy, 0) * -0.18px), 0); }
-.hero-bg .ring { width: 300px; height: 300px; left: -120px; bottom: -150px; border-radius: 50%; border: 2px solid var(--line); transform: translate3d(0, calc(var(--sy, 0) * -0.3px), 0); }
-.hero-bg .wedge { width: 260px; height: 166px; left: -60px; top: 44%; background: url(wedge.svg) center/contain no-repeat; transform: translate3d(calc(var(--sy, 0) * 0.55px), calc(var(--sy, 0) * -0.1px), 0) rotate(-8deg); }
-.hero-bg .dot { width: 22px; height: 22px; right: 18%; bottom: 18%; border-radius: 50%; background: var(--coral); transform: translate3d(0, calc(var(--sy, 0) * -0.45px), 0); }
 
 /* появление при прокрутке */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
@@ -95,12 +90,12 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- прокрутка: захламлённый сайт выключается по шагам ---------- */
 .scrolly { position: relative; height: 300vh; background: linear-gradient(var(--paper), var(--paper-2) 12%, var(--paper-2) 82%, var(--card)); }
 .stage { position: sticky; top: 68px; height: calc(100vh - 68px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; padding: 12px 0 24px; overflow: hidden; }
-.hint { display: flex; align-items: center; gap: 10px; font: 700 clamp(18px, 2.2vw, 24px)/1.2 var(--display); letter-spacing: -0.02em; transition: opacity 0.4s; }
-.hint i { width: 10px; height: 10px; border-right: 2.5px solid var(--coral); border-bottom: 2.5px solid var(--coral); transform: rotate(45deg); animation: nudge 1.4s ease-in-out infinite; }
+.hint { display: flex; align-items: center; gap: 8px; font: 500 14px/1.2 var(--text); color: var(--muted); opacity: 0.6; transition: opacity 0.4s; }
+.hint i { width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px) rotate(45deg); } }
-.s4 .hint { opacity: 0.35; }
+.s4 .hint { opacity: 0.25; }
 
-.stage-in { width: min(1180px, 100% - 32px); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: center; transform: scale(calc(0.94 + var(--p, 0) * 0.06)); transform-origin: 50% 40%; }
+.stage-in { width: min(1180px, 100% - 32px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: center; transform: scale(calc(0.94 + var(--p, 0) * 0.06)); transform-origin: 50% 40%; }
 
 .win { position: relative; border-radius: 18px; background: #fff; box-shadow: 0 30px 80px rgba(20, 20, 20, 0.16), 0 2px 6px rgba(20, 20, 20, 0.06); overflow: hidden; color: var(--ink); }
 .bar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #EFEBE3; }
@@ -196,12 +191,17 @@ p { margin: 0; text-wrap: pretty; }
 .s4 .side { opacity: 0; transition: opacity 0.4s; }
 
 /* окно настроек рядом: переключатели щёлкают вслед за прокруткой */
-.pp.mini { max-width: 300px; font-size: 14px; }
-.pp.mini .rw { min-height: 50px; font-size: 14px; line-height: 1.25; padding-block: 6px; }
+.pp.mini { max-width: 340px; font-size: 14px; gap: 8px; }
+.pp.mini .pp-card { padding: 12px; gap: 6px; }
+.pp.mini .pp-card h3 { margin-bottom: 0; }
+.pp.mini .rw { min-height: 40px; font-size: 13px; line-height: 1.25; padding-block: 6px; }
 .pp.mini .sw, .pp.mini .seg span { transition: background 0.3s, color 0.3s; }
 .pp.mini .sw::after { transition: left 0.3s cubic-bezier(.3, 1.4, .5, 1); }
 .pp.mini .rw .sw { background: #e3e3e8; }
 .pp.mini .rw .sw::after { left: 2px; }
+/* «Показывать в меню слева» — статичные свитчеры, как по умолчанию в расширении */
+.pp.mini .rw.st .sw:not(.off) { background: var(--coral); }
+.pp.mini .rw.st .sw:not(.off)::after { left: 18px; }
 .scrolly.s1 .pp.mini .t1 .sw, .scrolly.s2 .pp.mini .t2 .sw, .scrolly.s3 .pp.mini .t3 .sw { background: var(--coral); }
 .scrolly.s1 .pp.mini .t1 .sw::after, .scrolly.s2 .pp.mini .t2 .sw::after, .scrolly.s3 .pp.mini .t3 .sw::after { left: 18px; }
 .pp.mini .rw { transition: box-shadow 0.4s; }
@@ -297,8 +297,6 @@ p { margin: 0; text-wrap: pretty; }
 }
 @media (max-width: 900px) {
   .hero { padding: 40px 0 16px; }
-  .hero-bg .disc { width: 380px; height: 380px; right: -200px; top: -120px; }
-  .hero-bg .wedge { width: 130px; height: 84px; left: -64px; top: auto; bottom: 36px; }
   .stage-in { grid-template-columns: minmax(0, 1fr); gap: 14px; width: min(560px, 100% - 32px); }
   .yt { height: min(440px, calc(100vh - 360px)); min-height: 280px; }
   .yt-body { grid-template-columns: minmax(0, 1fr); }
@@ -318,24 +316,19 @@ p { margin: 0; text-wrap: pretty; }
   .pp.mini .rw { min-height: 40px; font-size: 13px; }
 }
 @media (max-width: 520px) {
-  .cta { padding-right: 24px; min-height: 64px; }
-  .cta-ic { width: 40px; height: 40px; }
-  .cta-t { font-size: 19px; }
+  .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .store { padding: 10px 12px; font-size: 14px; gap: 8px; }
+  .store { min-height: 52px; justify-content: flex-start; text-align: left; }
+  .store em { right: -4px; }
   .chips span { width: 56px; }
   .promo { height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-bg > *, .stage-in, [data-par] { transform: none !important; }
+  .stage-in, [data-par] { transform: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hint i, .th .live { animation: none; }
   .scrolly *, .scrolly *::after { transition-duration: 0.01s !important; transition-delay: 0s !important; }
-}
-
-@media (max-height: 820px) and (min-width: 521px) {
-  .cta { min-height: 60px; padding: 8px 28px 8px 10px; }
-  .cta-ic { width: 42px; height: 42px; }
-  .cta-t { font-size: 20px; }
 }
 
 /* Bricolage без кириллицы — русскую версию целиком набираем Onest */

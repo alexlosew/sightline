@@ -13,8 +13,7 @@
   "s4x": "Neyin gizleneceğini ve menüde neyin kalacağını seç. Tek anahtar tam YouTube’u geri getirir.",
   "s5t": "Tasarımı gereği gizli",
   "s5x": "Hesap yok, analiz yok, sunucu yok. Ayarların tarayıcından hiç çıkmaz.",
-  "kicker": "YouTube için tarayıcı eklentisi",
-  "hero": "Sightline, Shorts’u, önerileri ve sonsuz akışı gizler. YouTube yeniden bir araç olur: aç, videoyu bul, çık.",
+  "hero": "Sightline, YouTube’daki Shorts’u, önerileri ve sonsuz akışı gizleyen ücretsiz bir tarayıcı eklentisidir. YouTube yeniden bir araç olur: aç, videoyu bul, çık.",
   "soon": "Yakında",
   "free": "Ücretsiz · Hesap yok · Takip yok",
   "ftitle": "Seni içine çeken her şey — gitti",
@@ -62,5 +61,12 @@
     "menuHelp": "Yardım"
   },
   "addChrome": "Chrome'a ekle",
-  "scrollHint": "Kaydır ve gürültüyü kapat"
+  "scrollHint": "Kaydır ve gürültüyü kapat",
+  "soonTag": "Yakında",
+  "addStore": {
+    "chrome": "Chrome'a ekle",
+    "firefox": "Firefox'a ekle",
+    "edge": "Edge'e ekle",
+    "safari": "Safari'ye ekle"
+  }
 }

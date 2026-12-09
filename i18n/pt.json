@@ -13,8 +13,7 @@
   "s4x": "Escolha o que ocultar e o que fica no menu. Um botão traz o YouTube completo de volta.",
   "s5t": "Privado por padrão",
   "s5x": "Sem conta, sem analytics, sem servidor. Suas configurações nunca saem do navegador.",
-  "kicker": "Extensão para YouTube",
-  "hero": "O Sightline oculta Shorts, recomendações e o feed infinito. O YouTube volta a ser uma ferramenta: abra, encontre o vídeo e saia.",
+  "hero": "O Sightline é uma extensão gratuita para o navegador que oculta Shorts, recomendações e o feed infinito do YouTube. O YouTube volta a ser uma ferramenta: abra, encontre o vídeo e saia.",
   "soon": "Em breve",
   "free": "Grátis · Sem conta · Sem rastreamento",
   "ftitle": "Tudo o que prende você — fora",
@@ -62,5 +61,6 @@
     "menuHelp": "Ajuda"
   },
   "addChrome": "Usar no Chrome",
-  "scrollHint": "Role a página e desligue o ruído"
+  "scrollHint": "Role a página e desligue o ruído",
+  "soonTag": "Em breve"
 }

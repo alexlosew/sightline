@@ -13,8 +13,7 @@
   "s4x": "Choisissez ce qui disparaît et ce qui reste dans le menu. Un interrupteur rend YouTube complet.",
   "s5t": "Privé par conception",
   "s5x": "Pas de compte, pas d’analyse, pas de serveur. Vos réglages restent dans le navigateur.",
-  "kicker": "Extension pour YouTube",
-  "hero": "Sightline masque les Shorts, les recommandations et le fil infini. YouTube redevient un outil : ouvrez, trouvez la vidéo, repartez.",
+  "hero": "Sightline est une extension de navigateur gratuite qui masque les Shorts, les recommandations et le fil infini de YouTube. YouTube redevient un outil : ouvrez, trouvez la vidéo, repartez.",
   "soon": "Bientôt",
   "free": "Gratuit · Sans compte · Sans pistage",
   "ftitle": "Tout ce qui vous retient — disparu",
@@ -62,5 +61,6 @@
     "menuHelp": "Aide"
   },
   "addChrome": "Ajouter à Chrome",
-  "scrollHint": "Faites défiler et coupez le bruit"
+  "scrollHint": "Faites défiler et coupez le bruit",
+  "soonTag": "Bientôt"
 }

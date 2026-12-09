@@ -13,8 +13,7 @@
   "s4x": "Pilih apa yang disembunyikan dan apa yang tetap di menu. Satu tombol mengembalikan YouTube seutuhnya.",
   "s5t": "Privat sejak awal",
   "s5x": "Tanpa akun, tanpa analitik, tanpa server. Pengaturanmu tidak pernah keluar dari browser.",
-  "kicker": "Ekstensi browser untuk YouTube",
-  "hero": "Sightline menyembunyikan Shorts, rekomendasi, dan feed tanpa akhir. YouTube kembali jadi alat: buka, temukan video, selesai.",
+  "hero": "Sightline adalah ekstensi browser gratis yang menyembunyikan Shorts, rekomendasi, dan feed tanpa akhir di YouTube. YouTube kembali jadi alat: buka, temukan video, selesai.",
   "soon": "Segera hadir",
   "free": "Gratis · Tanpa akun · Tanpa pelacakan",
   "ftitle": "Semua yang bikin terjebak — hilang",
@@ -62,5 +61,6 @@
     "menuHelp": "Bantuan"
   },
   "addChrome": "Tambahkan ke Chrome",
-  "scrollHint": "Gulir dan matikan semua gangguan"
+  "scrollHint": "Gulir dan matikan semua gangguan",
+  "soonTag": "Segera"
 }

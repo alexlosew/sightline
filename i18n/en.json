@@ -13,8 +13,7 @@
   "s4x": "Choose what to hide and what stays in the menu. One switch brings full YouTube back.",
   "s5t": "Private by design",
   "s5x": "No account, no analytics, no server. Your settings never leave your browser.",
-  "kicker": "Free Chrome extension for YouTube",
-  "hero": "Sightline hides Shorts, recommendations and the endless feed. YouTube becomes a tool again: open it, find the video, leave.",
+  "hero": "Sightline is a free browser extension that hides YouTube Shorts, recommendations and the endless feed. YouTube becomes a tool again: open it, find the video, leave.",
   "soon": "Coming soon",
   "free": "Free · No account · No tracking",
   "ftitle": "Everything that pulls you in — gone",
@@ -68,5 +67,6 @@
     "menuHelp": "Help"
   },
   "addChrome": "Add to Chrome",
-  "scrollHint": "Scroll — and switch the noise off"
+  "scrollHint": "Scroll — and switch the noise off",
+  "soonTag": "Soon"
 }

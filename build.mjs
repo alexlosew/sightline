@@ -7,6 +7,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BROWSER_ICONS } from "./browser-icons.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
@@ -21,7 +22,6 @@ const all = Object.fromEntries(cfg.langs.map((l) => [l, JSON.parse(readFileSync(
 const ICON = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
 const ICON_LIGHT = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -35,10 +35,15 @@ function page(lang) {
   const url = site + pathOf(lang);
 
   const chromeUrl = cfg.stores.chrome || "#get";
-  const cta = `<a class="cta" href="${esc(chromeUrl)}"${cfg.stores.chrome ? ' rel="noopener"' : ""}>
-          <span class="cta-ic" aria-hidden="true">${PLUS}</span>
-          <span class="cta-t">${esc(t.addChrome)}<small>Chrome Web Store${cfg.stores.chrome ? "" : " · " + esc(t.soon)}</small></span>
-        </a>`;
+  // Кнопки магазинов: «Установить в Chrome» → «Установить в Firefox» и т.д. Без ссылки в config.json — тег «Скоро».
+  const STORES = [["chrome", "Chrome"], ["firefox", "Firefox"], ["edge", "Edge"], ["safari", "Safari"]];
+  const stores = STORES.map(([k, name]) => {
+    const label = esc(t.addStore?.[k] ?? t.addChrome.replace("Chrome", name));
+    const inner = `${BROWSER_ICONS[k]}<span>${label}</span>`;
+    return cfg.stores[k]
+      ? `<a class="store${k === "chrome" ? " primary" : ""}" href="${esc(cfg.stores[k])}" rel="noopener">${inner}</a>`
+      : `<span class="store soon" aria-disabled="true">${inner}<em>${esc(t.soonTag)}</em></span>`;
+  }).join("");
 
   // Захламлённая «главная видеосайта» для блока с прокруткой.
   const thumbs = [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => `<div class="card" style="--i:${i}"><div class="th c${n}">${n === 2 ? '<b class="live">LIVE</b>' : `<b>${["12:04", "", "8:31", "45:10", "3:07", "19:22", "", "1:02:44"][i]}</b>`}${n % 3 === 0 ? '<i class="burst"></i>' : ""}</div><div class="meta"><span class="av"></span><span class="ln"><span></span><span class="s"></span></span></div></div>`).join("");
@@ -64,6 +69,7 @@ function page(lang) {
     name: "Sightline",
     applicationCategory: "BrowserApplication",
     operatingSystem: "Chrome",
+    ...(cfg.stores.chrome ? { installUrl: cfg.stores.chrome } : {}),
     description: t.description,
     inLanguage: lang,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
@@ -120,12 +126,10 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 
 <main id="main">
   <section class="hero" id="get">
-    <div class="hero-bg" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="wedge"></span><span class="dot"></span></div>
     <div class="wrap hero-copy">
-      <p class="kicker reveal">${esc(t.kicker)}</p>
       <h1 class="reveal">${esc(t.tag)}</h1>
       <p class="lead reveal">${esc(t.hero)}</p>
-      <div class="reveal">${cta}</div>
+      <div class="stores reveal">${stores}</div>
       <p class="free reveal">${esc(t.free)}</p>
     </div>
   </section>
@@ -154,12 +158,17 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
         </div>
         <div class="pp mini">
           <div class="pp-top"><div><b>Sightline</b><small>for YouTube</small></div><span class="sw lg"></span></div>
-          <div class="pp-card">
+          <div class="pp-card"><h3>${esc(u.hideTitle)}</h3>
             <div class="rw t1">${esc(u.hideShorts)}<span class="sw"></span></div>
             <div class="rw t2">${esc(u.hideJunk)}<span class="sw"></span></div>
             <div class="rw t3">${esc(u.hideRelated)}<span class="sw"></span></div>
           </div>
           <div class="pp-card"><h3>${esc(u.homeTitle)}</h3><div class="seg"><i class="knob"></i><span class="o1">${esc(u.homeSearchShort)}</span><span>${esc(u.homeSubsShort)}</span><span class="o3">${esc(u.homeFeedShort)}</span></div></div>
+          <div class="pp-card"><h3>${esc(u.menuTitle)}</h3>
+            <div class="rw st">${esc(u.menuSubs)}<span class="sw off"></span></div>
+            <div class="rw st">${esc(u.menuYou)}<span class="sw"></span></div>
+            <div class="rw st">${esc(u.menuHelp)}<span class="sw off"></span></div>
+          </div>
         </div>
       </div>
     </div>

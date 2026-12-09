@@ -13,8 +13,7 @@
   "s4x": "Wähle, was verschwindet und was im Menü bleibt. Ein Schalter holt das volle YouTube zurück.",
   "s5t": "Privat von Grund auf",
   "s5x": "Kein Konto, keine Analyse, kein Server. Deine Einstellungen bleiben im Browser.",
-  "kicker": "Browser-Erweiterung für YouTube",
-  "hero": "Sightline blendet Shorts, Empfehlungen und den endlosen Feed aus. YouTube wird wieder zum Werkzeug: öffnen, Video finden, fertig.",
+  "hero": "Sightline ist eine kostenlose Browser-Erweiterung, die YouTube Shorts, Empfehlungen und den endlosen Feed ausblendet. YouTube wird wieder zum Werkzeug: öffnen, Video finden, fertig.",
   "soon": "Bald verfügbar",
   "free": "Kostenlos · Kein Konto · Kein Tracking",
   "ftitle": "Alles, was dich festhält – weg",
@@ -62,5 +61,6 @@
     "menuHelp": "Hilfe"
   },
   "addChrome": "Zu Chrome hinzufügen",
-  "scrollHint": "Scrolle – und schalte den Lärm ab"
+  "scrollHint": "Scrolle – und schalte den Lärm ab",
+  "soonTag": "Bald"
 }
