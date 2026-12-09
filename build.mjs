@@ -148,11 +148,11 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
               <div class="promo"><span class="pi"></span><span class="pl"><span></span><span class="s"></span></span><span class="pb"></span></div>
               <div class="shorts"><p><i></i>Shorts</p><div class="row">${shorts}</div></div>
               <div class="feed">${thumbs}</div>
-              <div class="calm">
-                <p class="q">${esc(u.homeHeading)}</p>
-                <div class="sbox"><span>${esc(u.searchPlaceholder)}</span><b>${SEARCH}</b></div>
-                <div class="quick"><span>${esc(u.linkSubs)}</span><span>${esc(u.linkHistory)}</span></div>
-              </div>
+            </div>
+            <div class="calm">
+              <p class="q">${esc(u.homeHeading)}</p>
+              <div class="sbox"><span>${esc(u.searchPlaceholder)}</span><b>${SEARCH}</b></div>
+              <div class="quick"><span>${esc(u.linkSubs)}</span><span>${esc(u.linkHistory)}</span></div>
             </div>
           </div>
         </div>
