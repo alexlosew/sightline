@@ -187,7 +187,11 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
           <div class="rw">${esc(u.hideComments)}<span class="sw off"></span></div>
         </div>
         <div class="pp-card"><h3>${esc(u.homeTitle)}</h3><div class="seg"><span class="on">${esc(u.homeSearchShort)}</span><span>${esc(u.homeSubsShort)}</span><span>${esc(u.homeFeedShort)}</span></div></div>
-        <div class="pp-card"><h3>${esc(u.menuTitle)}</h3><div class="seg"><span>${esc(u.menuSubs)}</span><span class="on">${esc(u.menuYou)}</span><span>${esc(u.menuHelp)}</span></div></div>
+        <div class="pp-card"><h3>${esc(u.menuTitle)}</h3>
+          <div class="rw">${esc(u.menuSubs)}<span class="sw off"></span></div>
+          <div class="rw">${esc(u.menuYou)}<span class="sw"></span></div>
+          <div class="rw">${esc(u.menuHelp)}<span class="sw off"></span></div>
+        </div>
       </div>
     </div>
   </section>
