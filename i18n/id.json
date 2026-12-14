@@ -20,7 +20,7 @@
   "f5t": "Bilah atas yang tenang",
   "f5x": "Di beranda hanya ada logo, Buat, dan profilmu.",
   "f6t": "Menu sampingmu",
-  "f6x": "Simpan hanya bagian yang kamu perlukan. Bawaan: Beranda dan Anda.",
+  "f6x": "Subscription cukup satu tautan, tanpa daftar channel. Sembunyikan yang tidak perlu.",
   "langs": "Berbicara dalam bahasamu",
   "faq": "Pertanyaan",
   "q1": "Apakah gratis?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Cari",
     "homeSubsShort": "Langganan",
     "homeFeedShort": "Feed",
-    "menuTitle": "Tampilkan di menu samping",
+    "menuTitle": "Sembunyikan di menu samping",
     "menuSubs": "Subscription",
     "menuYou": "Anda",
     "menuHelp": "Bantuan"

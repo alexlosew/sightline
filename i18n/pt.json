@@ -20,7 +20,7 @@
   "f5t": "Uma barra superior tranquila",
   "f5x": "Na página inicial ficam só o logo, Criar e seu perfil.",
   "f6t": "Seu menu lateral",
-  "f6x": "Mantenha só as seções de que precisa. Por padrão: Início e Você.",
+  "f6x": "Inscrições é um único link, sem a lista de canais. Oculte o que não precisar.",
   "langs": "Fala o seu idioma",
   "faq": "Perguntas",
   "q1": "É grátis?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Pesquisa",
     "homeSubsShort": "Inscrições",
     "homeFeedShort": "Feed",
-    "menuTitle": "Mostrar no menu lateral",
+    "menuTitle": "Ocultar no menu lateral",
     "menuSubs": "Inscrições",
     "menuYou": "Você",
     "menuHelp": "Ajuda"

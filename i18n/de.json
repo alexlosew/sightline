@@ -20,7 +20,7 @@
   "f5t": "Eine ruhige obere Leiste",
   "f5x": "Auf der Startseite bleiben nur Logo, Erstellen und dein Profil.",
   "f6t": "Dein Seitenmenü",
-  "f6x": "Behalte nur die Bereiche, die du brauchst. Standard: Startseite und Du.",
+  "f6x": "Abos ist ein einziger Link ohne Kanalliste. Blende aus, was du nicht brauchst.",
   "langs": "Spricht deine Sprache",
   "faq": "Fragen",
   "q1": "Ist es kostenlos?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Suche",
     "homeSubsShort": "Abos",
     "homeFeedShort": "Feed",
-    "menuTitle": "Im Seitenmenü anzeigen",
+    "menuTitle": "Im Seitenmenü ausblenden",
     "menuSubs": "Abos",
     "menuYou": "Du",
     "menuHelp": "Hilfe"

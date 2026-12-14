@@ -20,7 +20,7 @@
   "f5t": "A quiet top bar",
   "f5x": "On the home page only the logo, Create and your profile stay.",
   "f6t": "Your left menu",
-  "f6x": "Keep only the sections you need. By default: Home and You.",
+  "f6x": "Subscriptions is one link, without the channel list. Hide any section you don’t need.",
   "langs": "Speaks your language",
   "faq": "Questions",
   "q1": "Is it free?",
@@ -61,7 +61,7 @@
     "homeSearchShort": "Search",
     "homeSubsShort": "Subscriptions",
     "homeFeedShort": "Feed",
-    "menuTitle": "Show in the left menu",
+    "menuTitle": "Hide in the left menu",
     "menuSubs": "Subscriptions",
     "menuYou": "You",
     "menuHelp": "Help"

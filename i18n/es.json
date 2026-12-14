@@ -20,7 +20,7 @@
   "f5t": "Una barra superior tranquila",
   "f5x": "En la página de inicio solo quedan el logo, Crear y tu perfil.",
   "f6t": "Tu menú lateral",
-  "f6x": "Deja solo las secciones que necesitas. Por defecto: Inicio y Tú.",
+  "f6x": "Suscripciones es un solo enlace, sin lista de canales. Oculta lo que no necesites.",
   "langs": "Habla tu idioma",
   "faq": "Preguntas",
   "q1": "¿Es gratis?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Búsqueda",
     "homeSubsShort": "Suscripciones",
     "homeFeedShort": "Feed",
-    "menuTitle": "Mostrar en el menú lateral",
+    "menuTitle": "Ocultar en el menú lateral",
     "menuSubs": "Suscripciones",
     "menuYou": "Tú",
     "menuHelp": "Ayuda"

@@ -8,6 +8,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BROWSER_ICONS } from "./browser-icons.mjs";
+import { buildBlog } from "./blog.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
@@ -115,6 +116,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
       <a href="#features">${esc(t.navFeatures)}</a>
       <a href="#privacy">${esc(t.navPrivacy)}</a>
       <a href="#faq">${esc(t.navFaq)}</a>
+      <a href="/blog/" hreflang="en">Blog</a>
     </nav>
     <details class="langs">
       <summary aria-label="${esc(t.lang)}">${GLOBE}<span>${esc(t.langName)}</span></summary>
@@ -166,8 +168,8 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
           <div class="pp-card"><h3>${esc(u.homeTitle)}</h3><div class="seg"><i class="knob"></i><span class="o1">${esc(u.homeSearchShort)}</span><span>${esc(u.homeSubsShort)}</span><span class="o3">${esc(u.homeFeedShort)}</span></div></div>
           <div class="pp-card"><h3>${esc(u.menuTitle)}</h3>
             <div class="rw st">${esc(u.menuSubs)}<span class="sw off"></span></div>
-            <div class="rw st">${esc(u.menuYou)}<span class="sw"></span></div>
-            <div class="rw st">${esc(u.menuHelp)}<span class="sw off"></span></div>
+            <div class="rw st">${esc(u.menuYou)}<span class="sw off"></span></div>
+            <div class="rw st">${esc(u.menuHelp)}<span class="sw"></span></div>
           </div>
         </div>
       </div>
@@ -198,8 +200,8 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
         <div class="pp-card"><h3>${esc(u.homeTitle)}</h3><div class="seg"><span class="on">${esc(u.homeSearchShort)}</span><span>${esc(u.homeSubsShort)}</span><span>${esc(u.homeFeedShort)}</span></div></div>
         <div class="pp-card"><h3>${esc(u.menuTitle)}</h3>
           <div class="rw">${esc(u.menuSubs)}<span class="sw off"></span></div>
-          <div class="rw">${esc(u.menuYou)}<span class="sw"></span></div>
-          <div class="rw">${esc(u.menuHelp)}<span class="sw off"></span></div>
+          <div class="rw">${esc(u.menuYou)}<span class="sw off"></span></div>
+          <div class="rw">${esc(u.menuHelp)}<span class="sw"></span></div>
         </div>
       </div>
     </div>
@@ -230,6 +232,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
     <a class="brand" href="${href(lang)}">${ICON_LIGHT}<span>Sightline</span></a>
     <p>${esc(t.indep)}</p>
     <nav class="foot-links" aria-label="${esc(t.privacy)}">
+      <a href="/blog/" hreflang="en">Blog</a>
       <a href="${base}privacy.html">${esc(t.privacy)}</a>
       <a href="mailto:${cfg.email}">${esc(t.contact)}</a>
     </nav>
@@ -251,15 +254,19 @@ for (const l of cfg.langs) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page(l));
 }
+const blog = buildBlog({ ROOT, OUT, site, cfg, esc, ICON, ICON_LIGHT, t: all.en });
+// tools/blog-og.sh просит обложки отдельными страницами, чтобы снять с них PNG.
+if (process.env.COVERS_DIR) for (const [slug, svg] of Object.entries(blog.covers)) writeFileSync(join(process.env.COVERS_DIR, `${slug}.html`), `<style>body{margin:0}svg{display:block;width:1200px;height:630px}</style>${svg}`);
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${cfg.langs.map((l) => `  <url><loc>${site + pathOf(l)}</loc><lastmod>${today}</lastmod>
 ${cfg.langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${site + pathOf(a)}"/>`).join("\n")}
   </url>`).join("\n")}
+${blog.sitemap}
   <url><loc>${site}privacy.html</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
 if (site.includes("USERNAME")) console.log("! В config.json ещё стоит USERNAME в siteUrl — замените на свой логин GitHub.");
-console.log(`✓ docs/: ${cfg.langs.length} языков + privacy.html, sitemap.xml`);
+console.log(`✓ docs/: ${cfg.langs.length} языков + блог (${blog.posts.length}) + privacy.html, sitemap.xml`);

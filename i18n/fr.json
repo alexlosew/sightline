@@ -20,7 +20,7 @@
   "f5t": "Une barre du haut apaisée",
   "f5x": "Sur l’accueil, seuls le logo, Créer et votre profil restent.",
   "f6t": "Votre menu latéral",
-  "f6x": "Gardez seulement les sections utiles. Par défaut : Accueil et Vous.",
+  "f6x": "Abonnements devient un seul lien, sans la liste des chaînes. Masquez le reste.",
   "langs": "Parle votre langue",
   "faq": "Questions",
   "q1": "C’est gratuit ?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Recherche",
     "homeSubsShort": "Abonnements",
     "homeFeedShort": "Fil",
-    "menuTitle": "Afficher dans le menu latéral",
+    "menuTitle": "Masquer dans le menu latéral",
     "menuSubs": "Abonnements",
     "menuYou": "Vous",
     "menuHelp": "Aide"

@@ -20,7 +20,7 @@
   "f5t": "Sakin bir üst çubuk",
   "f5x": "Ana sayfada yalnızca logo, Oluştur ve profilin kalır.",
   "f6t": "Senin yan menün",
-  "f6x": "Yalnızca ihtiyacın olan bölümleri tut. Varsayılan: Ana Sayfa ve Siz.",
+  "f6x": "Abonelikler, kanal listesi olmayan tek bir bağlantı. Gereksiz bölümleri gizle.",
   "langs": "Senin dilini konuşur",
   "faq": "Sorular",
   "q1": "Ücretsiz mi?",
@@ -55,7 +55,7 @@
     "homeSearchShort": "Arama",
     "homeSubsShort": "Abonelikler",
     "homeFeedShort": "Akış",
-    "menuTitle": "Yan menüde göster",
+    "menuTitle": "Yan menüde gizle",
     "menuSubs": "Abonelikler",
     "menuYou": "Siz",
     "menuHelp": "Yardım"
