@@ -20,19 +20,30 @@ const covers = {
   switch: [TAN, `<circle cx="430" cy="315" r="170" fill="${INK}"/><circle cx="770" cy="315" r="170" fill="${CORAL}"/><path d="M600 315m0 -126a170 170 0 0 1 0 252a170 170 0 0 1 0 -252z" fill="${WHITE}"/>`],
   learn: [WHITE, `<rect x="170" y="130" width="400" height="370" rx="40" fill="${INK}"/>${wedge(325, 315, 86)}` + range(5, (i) => `<rect x="660" y="${168 + i * 66}" width="${[370, 300, 340, 220, 130][i]}" height="26" rx="13" fill="${i === 4 ? CORAL : TAN}"/>`)],
   buttons: [SAND, range(4, (i) => { const w = [430, 290, 120, 110][i]; return `<rect x="300" y="${128 + i * 100}" width="600" height="74" rx="37" fill="${WHITE}"/><rect x="300" y="${128 + i * 100}" width="${w}" height="74" rx="37" fill="${i ? INK : CORAL}"/>`; })],
+  doom: [INK, range(6, (i) => `<rect x="380" y="${40 + i * 98}" width="440" height="74" rx="18" fill="${i === 5 ? CORAL : "#2B2A28"}" opacity="${0.35 + i * 0.13}"/>`) + `<rect x="380" y="0" width="440" height="40" fill="${INK}"/>`],
+  desk: [SAND, `<rect x="0" y="420" width="1200" height="210" fill="${TAN}"/><rect x="250" y="250" width="380" height="250" rx="14" fill="${WHITE}"/>` + range(5, (i) => `<rect x="290" y="${290 + i * 36}" width="${[300, 260, 280, 200, 120][i]}" height="12" rx="6" fill="${TAN}"/>`) + `<rect x="760" y="330" width="96" height="176" rx="20" fill="${INK}" transform="rotate(-12 808 418)"/>`],
+  ping: [PAPER, `<circle cx="600" cy="315" r="70" fill="${CORAL}"/>` + range(3, (i) => `<circle cx="600" cy="315" r="${140 + i * 80}" fill="none" stroke="${INK}" stroke-width="5" opacity="${0.5 - i * 0.15}"/>`)],
+  laptop: [WHITE, `<rect x="330" y="150" width="540" height="330" rx="26" fill="${INK}"/><rect x="250" y="480" width="700" height="34" rx="17" fill="${TAN}"/><rect x="370" y="190" width="220" height="250" rx="10" fill="${PAPER}"/>` + range(4, (i) => `<rect x="${620 + (i % 2) * 110}" y="${190 + Math.floor(i / 2) * 130}" width="90" height="110" rx="10" fill="${i === 1 ? CORAL : "#3A3936"}"/>`)],
+  wander: [SAND, `<path d="M150 470 C 330 120, 470 560, 640 250 S 960 120, 1050 330" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 26"/><circle cx="150" cy="470" r="34" fill="${INK}"/><circle cx="1050" cy="330" r="34" fill="${CORAL}"/>`],
+  multi: [INK, range(4, (i) => `<rect x="${250 + i * 60}" y="${130 + i * 50}" width="500" height="300" rx="24" fill="${i === 3 ? PAPER : "#2B2A28"}" stroke="${INK}" stroke-width="6"/>`) + wedge(670, 445, 50)],
+  paper: [PAPER, `<path d="M600 170 C 520 130, 330 130, 250 170 L 250 470 C 330 430, 520 430, 600 470 Z" fill="${WHITE}"/><path d="M600 170 C 680 130, 870 130, 950 170 L 950 470 C 870 430, 680 430, 600 470 Z" fill="${TAN}"/>` + range(4, (i) => `<rect x="${300}" y="${215 + i * 50}" width="${[250, 230, 250, 160][i]}" height="12" rx="6" fill="${INK}" opacity=".8"/>`) + `<rect x="700" y="230" width="200" height="140" rx="12" fill="${INK}"/>`],
+  night: [INK, `<circle cx="760" cy="230" r="110" fill="${PAPER}"/><circle cx="820" cy="190" r="110" fill="${INK}"/><rect x="330" y="330" width="150" height="260" rx="26" fill="#2B2A28"/><rect x="345" y="350" width="120" height="200" rx="12" fill="${CORAL}" opacity=".85"/>` + range(5, (i) => `<circle cx="${180 + i * 210}" cy="${90 + (i % 2) * 60}" r="5" fill="${PAPER}"/>`)],
+  tree: [WHITE, `<circle cx="600" cy="250" r="150" fill="#3F6B4F"/><circle cx="480" cy="300" r="95" fill="#3F6B4F"/><circle cx="720" cy="300" r="95" fill="#3F6B4F"/><rect x="585" y="330" width="30" height="190" rx="12" fill="${INK}"/><rect x="0" y="515" width="1200" height="115" fill="${SAND}"/><circle cx="930" cy="140" r="46" fill="${CORAL}"/>`],
+  spaced: [SAND, range(5, (i) => `<rect x="${170 + [0, 110, 290, 560, 900][i] * 0.85}" y="${470 - (i + 1) * 62}" width="64" height="${(i + 1) * 62}" rx="14" fill="${i === 4 ? CORAL : INK}"/>`) + `<rect x="150" y="470" width="900" height="8" rx="4" fill="${INK}"/>`],
   enough: [INK, `<circle cx="600" cy="315" r="200" fill="none" stroke="#4A453D" stroke-width="6"/><path d="M400 315a200 200 0 0 0 400 0z" fill="${PAPER}"/><circle cx="600" cy="115" r="22" fill="${CORAL}"/>`]
 };
 const cover = (id) => `<svg viewBox="0 0 1200 630" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="630" fill="${covers[id][0]}"/>${covers[id][1]}</svg>`;
 
 export function buildBlog({ ROOT, OUT, site, cfg, esc, ICON, ICON_LIGHT, t }) {
-  const posts = readdirSync(join(ROOT, "blog")).filter((f) => f.endsWith(".md")).sort().map((f) => {
+  const posts = readdirSync(join(ROOT, "blog")).filter((f) => f.endsWith(".md")).map((f) => {
     const raw = readFileSync(join(ROOT, "blog", f), "utf8");
     const cut = raw.indexOf("\n\n");
     const meta = Object.fromEntries(raw.slice(0, cut).split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
     const body = raw.slice(cut).trim();
     const words = body.split("## Sources")[0].split(/\s+/).length;
-    return { date: "2026-12-14", ...meta, body, words, minutes: Math.max(2, Math.round(words / 220)), related: meta.related.split(",").map((s) => s.trim()) };
+    return { file: f, date: "2026-12-14", ...meta, body, words, minutes: Math.max(2, Math.round(words / 220)), related: meta.related.split(",").map((s) => s.trim()) };
   });
+  posts.sort((a, b) => b.date.localeCompare(a.date) || a.file.localeCompare(b.file));
   const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
   for (const p of posts) {
     if (!covers[p.cover]) throw new Error(`Нет обложки ${p.cover}`);
