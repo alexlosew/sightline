@@ -246,7 +246,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
-writeFileSync(join(OUT, "privacy.html"), readFileSync(join(ROOT, "privacy.html"), "utf8").replaceAll("{{EMAIL}}", cfg.email));
+for (const f of ["privacy.html", "covers-privacy.html"]) writeFileSync(join(OUT, f), readFileSync(join(ROOT, f), "utf8").replaceAll("{{EMAIL}}", cfg.email));
 writeFileSync(join(OUT, ".nojekyll"), "");
 if (cfg.customDomain) writeFileSync(join(OUT, "CNAME"), cfg.customDomain + "\n");
 for (const l of cfg.langs) {
