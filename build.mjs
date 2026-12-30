@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BROWSER_ICONS } from "./browser-icons.mjs";
 import { buildBlog } from "./blog.mjs";
+import { buildGuide } from "./guide.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
@@ -232,6 +233,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
     <a class="brand" href="${href(lang)}">${ICON_LIGHT}<span>Sightline</span></a>
     <p>${esc(t.indep)}</p>
     <nav class="foot-links" aria-label="${esc(t.privacy)}">
+      <a href="${lang === "ru" ? "/ru/youtube-home-screen/" : "/youtube-home-screen/"}"${lang === "en" || lang === "ru" ? "" : ' hreflang="en"'}>${lang === "ru" ? "YouTube на экране «Домой»" : "YouTube on Home Screen"}</a>
       <a href="/blog/" hreflang="en">Blog</a>
       <a href="${base}privacy.html">${esc(t.privacy)}</a>
       <a href="mailto:${cfg.email}">${esc(t.contact)}</a>
@@ -257,6 +259,7 @@ for (const l of cfg.langs) {
 const blog = buildBlog({ ROOT, OUT, site, cfg, esc, ICON, ICON_LIGHT, t: all.en });
 // tools/blog-og.sh просит обложки отдельными страницами, чтобы снять с них PNG.
 if (process.env.COVERS_DIR) for (const [slug, svg] of Object.entries(blog.covers)) writeFileSync(join(process.env.COVERS_DIR, `${slug}.html`), `<style>body{margin:0}svg{display:block;width:1200px;height:630px}</style>${svg}`);
+const guide = buildGuide({ OUT, site, cfg, esc, ICON, ICON_LIGHT, all });
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -264,6 +267,7 @@ ${cfg.langs.map((l) => `  <url><loc>${site + pathOf(l)}</loc><lastmod>${today}</
 ${cfg.langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${site + pathOf(a)}"/>`).join("\n")}
   </url>`).join("\n")}
 ${blog.sitemap}
+${guide}
   <url><loc>${site}privacy.html</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
