@@ -62,5 +62,10 @@
   },
   "addChrome": "Añadir a Chrome",
   "scrollHint": "Desplázate y apaga el ruido",
-  "soonTag": "Pronto"
+  "soonTag": "Pronto",
+  "whyT": "Que YouTube vuelva a ser una herramienta",
+  "whyX": "El feed infinito, la reproducción automática y las miniaturas llamativas funcionan casi como una tragaperras: siempre hay uno más y nunca un punto donde parar. Creemos que son demasiadas distracciones. Por eso hacemos pequeñas herramientas que las apagan.",
+  "whyLink": "Por qué lo hacemos (en inglés)",
+  "sightX": "Oculta los Shorts, las recomendaciones, la reproducción automática y el feed infinito.",
+  "coversX": "Cambia las miniaturas llamativas por portadas tranquilas."
 }

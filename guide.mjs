@@ -3,6 +3,7 @@
 // Кружок на картинке — [x, y, ширина, высота] в процентах от снимка: куда нажать.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { footer, header } from "./shared.mjs";
 
 const SLUG = "youtube-home-screen/";
 const PICS = {
@@ -93,7 +94,7 @@ const T = {
   }
 };
 
-export function buildGuide({ OUT, site, cfg, esc, ICON, ICON_LIGHT, all }) {
+export function buildGuide({ OUT, site, cfg, esc, all }) {
   const path = (l) => (l === "en" ? "" : `${l}/`) + SLUG;
   const inline = (s) => esc(s.replace("{{CHROME}}", cfg.stores.chrome)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   const phone = (file, alt, box, eager) => `<span class="phone"><img src="/assets/guide/${file}.jpg" width="600" height="1304" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>${box ? `<i style="left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%"></i>` : ""}</span>`;
@@ -143,11 +144,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap top-in">
-  <a class="brand" href="${home}">${ICON}<span>Sightline</span></a>
-  <nav class="nav show" aria-label="Sightline"><a href="${home}#features">${esc(ui.navFeatures)}</a><a href="/blog/" hreflang="en">Blog</a><a href="/${path(alt)}" hreflang="${alt}" lang="${alt}">${t.other}</a></nav>
-  <a class="btn small" href="${esc(cfg.stores.chrome)}">${esc(t.getChrome)}</a>
-</div></header>
+${header({ lang, cta: [cfg.stores.chrome, t.getChrome], langs: `<a class="alt" href="/${path(alt)}" hreflang="${alt}" lang="${alt}">${t.other}</a>` })}
 <main id="main" class="guide">
   <header class="wrap g-hero">
     <div>
@@ -173,11 +170,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script
 
   <section class="faq" id="help"><div class="wrap narrow"><h2>${esc(t.help)}</h2>${t.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 </main>
-<footer class="foot"><div class="wrap foot-in">
-  <a class="brand" href="${home}">${ICON_LIGHT}<span>Sightline</span></a>
-  <p>${esc(ui.indep)}</p>
-  <nav class="foot-links" aria-label="Footer"><a href="/blog/" hreflang="en">Blog</a><a href="/privacy.html">${esc(ui.privacy)}</a><a href="mailto:${cfg.email}">${esc(ui.contact)}</a></nav>
-</div></footer>
+${footer({ lang, t: ui, email: cfg.email })}
 </body>
 </html>
 `;

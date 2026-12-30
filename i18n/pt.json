@@ -62,5 +62,10 @@
   },
   "addChrome": "Usar no Chrome",
   "scrollHint": "Role a página e desligue o ruído",
-  "soonTag": "Em breve"
+  "soonTag": "Em breve",
+  "whyT": "O YouTube pode voltar a ser uma ferramenta",
+  "whyX": "O feed infinito, a reprodução automática e as miniaturas chamativas funcionam quase como um caça-níqueis: sempre há mais um vídeo e nunca um ponto para parar. Achamos que são distrações demais. Por isso fazemos pequenas ferramentas que as desligam.",
+  "whyLink": "Por que fazemos isso (em inglês)",
+  "sightX": "Oculta Shorts, recomendações, reprodução automática e o feed infinito.",
+  "coversX": "Troca miniaturas chamativas por capas tranquilas."
 }

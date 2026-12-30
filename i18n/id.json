@@ -62,5 +62,10 @@
   },
   "addChrome": "Tambahkan ke Chrome",
   "scrollHint": "Gulir dan matikan semua gangguan",
-  "soonTag": "Segera"
+  "soonTag": "Segera",
+  "whyT": "YouTube seharusnya kembali jadi alat",
+  "whyX": "Feed tanpa akhir, putar otomatis, dan thumbnail yang heboh bekerja mirip mesin slot: selalu ada satu lagi, dan tidak ada titik untuk berhenti. Menurut kami itu terlalu banyak gangguan. Karena itu kami membuat alat kecil untuk mematikannya.",
+  "whyLink": "Kenapa kami membuat ini (bahasa Inggris)",
+  "sightX": "Menyembunyikan Shorts, rekomendasi, putar otomatis, dan feed tanpa akhir.",
+  "coversX": "Mengganti thumbnail yang heboh dengan sampul yang tenang."
 }

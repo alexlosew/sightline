@@ -62,5 +62,10 @@
   },
   "addChrome": "Ajouter à Chrome",
   "scrollHint": "Faites défiler et coupez le bruit",
-  "soonTag": "Bientôt"
+  "soonTag": "Bientôt",
+  "whyT": "YouTube devrait redevenir un outil",
+  "whyX": "Le fil infini, la lecture automatique et les miniatures criardes fonctionnent un peu comme une machine à sous : il y en a toujours une de plus, et aucun endroit où s’arrêter. Nous trouvons que cela fait trop de distractions. Alors nous créons de petits outils qui les coupent.",
+  "whyLink": "Pourquoi nous faisons cela (en anglais)",
+  "sightX": "Masque les Shorts, les recommandations, la lecture automatique et le fil infini.",
+  "coversX": "Remplace les miniatures criardes par des couvertures calmes."
 }

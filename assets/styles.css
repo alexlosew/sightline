@@ -12,6 +12,7 @@
   --display: "Bricolage Grotesque", "Onest", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans Devanagari", system-ui, sans-serif;
   --text: Inter, "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans Devanagari", -apple-system, "Segoe UI", system-ui, sans-serif;
   --radius: 22px;
+  --top: 68px; /* высота шапки */
 }
 
 * { box-sizing: border-box; }
@@ -43,6 +44,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav { display: flex; gap: 22px; margin-left: auto; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover { color: var(--ink); }
+.nav a[aria-current] { color: var(--ink); font-weight: 600; }
+.top .alt { color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; }
 
 .langs { position: relative; }
 .langs summary { list-style: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 12px; cursor: pointer; color: var(--ink-2); font-size: 15px; font-weight: 500; }
@@ -89,7 +92,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- прокрутка: захламлённый сайт выключается по шагам ---------- */
 .scrolly { position: relative; height: 300vh; background: linear-gradient(var(--paper), var(--paper-2) 12%, var(--paper-2) 82%, var(--card)); }
-.stage { position: sticky; top: 68px; height: calc(100vh - 68px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; padding: 12px 0 24px; overflow: hidden; }
+.stage { position: sticky; top: var(--top); height: calc(100vh - var(--top)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; padding: 12px 0 24px; overflow: hidden; }
 .hint { display: flex; align-items: center; gap: 8px; font: 500 14px/1.2 var(--text); color: var(--muted); opacity: 0.6; transition: opacity 0.4s; }
 .hint i { width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px) rotate(45deg); } }
@@ -218,8 +221,21 @@ p { margin: 0; text-wrap: pretty; }
 .s4 .seg .o1 { color: #1d1d1f; }
 
 
+/* ---------- зачем всё это и два расширения ---------- */
+.why { padding: 120px 0; background: var(--card); }
+.why h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.02; font-weight: 800; max-width: 14em; }
+.go { margin-top: 24px; font-weight: 600; }
+.go a { text-underline-offset: 4px; }
+.privacy .go a { color: var(--paper); }
+.tools { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tools a { display: flex; align-items: center; gap: 22px; height: 100%; padding: 28px; border-radius: var(--radius); background: var(--paper); color: var(--ink-2); text-decoration: none; }
+.tools a:hover { background: var(--paper-2); color: var(--ink-2); }
+.tools svg { flex: none; width: 72px; height: 72px; }
+.tools b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 4px; color: var(--ink); font: 800 24px/1.15 var(--display); letter-spacing: -0.02em; }
+.tools em { padding: 4px 8px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 11px/1 var(--text); letter-spacing: 0.02em; }
+
 /* ---------- возможности ---------- */
-.features { padding: 96px 0; background: var(--card); }
+.features { padding: 96px 0; background: var(--paper-2); }
 .features h2, .faq h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.02; font-weight: 800; max-width: 14em; }
 .grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .feature { padding: 28px; border-radius: var(--radius); background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
@@ -280,19 +296,26 @@ p { margin: 0; text-wrap: pretty; }
 .foot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 .foot .brand { color: var(--paper); }
 .foot p { flex: 1 1 320px; font-size: 14px; }
-.foot-links { display: flex; gap: 20px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot-links a { color: var(--paper); font-size: 15px; }
 .foot-links a:hover { color: var(--coral); }
 
 /* ---------- узкие экраны ---------- */
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .langs { margin-left: auto; }
+  /* сайт из нескольких страниц: на телефоне разделы видны второй строкой */
+  :root { --top: 112px; }
+  .top-in { flex-wrap: wrap; gap: 0 12px; min-height: var(--top); padding-top: 8px; align-content: center; }
+  .nav { order: 3; flex-basis: 100%; margin: 0; gap: 4px; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 18px; }
+  .brand { margin-right: auto; }
   .control-in, .privacy-in { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .feature:first-child { grid-row: auto; min-height: 280px; }
+  .feature:first-child { grid-row: auto; min-height: 340px; }
   .privacy .big { max-width: 200px; }
-  .features, .control, .privacy, .faq { padding: 72px 0; }
+  .features, .control, .privacy, .faq, .why { padding: 72px 0; }
+  .tools { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .tools a { padding: 20px; gap: 16px; }
+  .tools svg { width: 56px; height: 56px; }
 }
 @media (max-width: 520px) {
   .top .btn.small { display: none; }

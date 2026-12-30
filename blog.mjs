@@ -4,6 +4,7 @@
 // Обложки — covers ниже; их PNG для превью ссылок рисует tools/blog-og.sh в assets/og/blog/.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { footer, header } from "./shared.mjs";
 
 const INK = "#141414", PAPER = "#F4F1EA", SAND = "#E8E1D3", TAN = "#D8CDB9", CORAL = "#F0563C", WHITE = "#FFFFFF";
 const wedge = (x, y, s, fill = CORAL) => `<polygon points="${x},${y - s * 0.6} ${x},${y + s * 0.6} ${x + s * 1.15},${y}" fill="${fill}" stroke="${fill}" stroke-width="${s * 0.35}" stroke-linejoin="round"/>`;
@@ -30,11 +31,12 @@ const covers = {
   night: [INK, `<circle cx="760" cy="230" r="110" fill="${PAPER}"/><circle cx="820" cy="190" r="110" fill="${INK}"/><rect x="330" y="330" width="150" height="260" rx="26" fill="#2B2A28"/><rect x="345" y="350" width="120" height="200" rx="12" fill="${CORAL}" opacity=".85"/>` + range(5, (i) => `<circle cx="${180 + i * 210}" cy="${90 + (i % 2) * 60}" r="5" fill="${PAPER}"/>`)],
   tree: [WHITE, `<circle cx="600" cy="250" r="150" fill="#3F6B4F"/><circle cx="480" cy="300" r="95" fill="#3F6B4F"/><circle cx="720" cy="300" r="95" fill="#3F6B4F"/><rect x="585" y="330" width="30" height="190" rx="12" fill="${INK}"/><rect x="0" y="515" width="1200" height="115" fill="${SAND}"/><circle cx="930" cy="140" r="46" fill="${CORAL}"/>`],
   spaced: [SAND, range(5, (i) => `<rect x="${170 + [0, 110, 290, 560, 900][i] * 0.85}" y="${470 - (i + 1) * 62}" width="64" height="${(i + 1) * 62}" rx="14" fill="${i === 4 ? CORAL : INK}"/>`) + `<rect x="150" y="470" width="900" height="8" rx="4" fill="${INK}"/>`],
+  machine: [SAND, `<rect x="210" y="105" width="660" height="420" rx="56" fill="${WHITE}"/>` + range(3, (i) => `<rect x="${262 + i * 194}" y="185" width="168" height="260" rx="30" fill="${INK}"/>${wedge(320 + i * 194, 315, 46, i === 2 ? CORAL : PAPER)}`) + `<path d="M870 340h70a20 20 0 0 0 20 -20V210" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><circle cx="960" cy="180" r="46" fill="${CORAL}"/>`],
   enough: [INK, `<circle cx="600" cy="315" r="200" fill="none" stroke="#4A453D" stroke-width="6"/><path d="M400 315a200 200 0 0 0 400 0z" fill="${PAPER}"/><circle cx="600" cy="115" r="22" fill="${CORAL}"/>`]
 };
 const cover = (id) => `<svg viewBox="0 0 1200 630" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="630" fill="${covers[id][0]}"/>${covers[id][1]}</svg>`;
 
-export function buildBlog({ ROOT, OUT, site, cfg, esc, ICON, ICON_LIGHT, t }) {
+export function buildBlog({ ROOT, OUT, site, cfg, esc, ICON, t }) {
   const posts = readdirSync(join(ROOT, "blog")).filter((f) => f.endsWith(".md")).map((f) => {
     const raw = readFileSync(join(ROOT, "blog", f), "utf8");
     const cut = raw.indexOf("\n\n");
@@ -113,17 +115,9 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap top-in">
-  <a class="brand" href="/">${ICON}<span>Sightline</span></a>
-  <nav class="nav show" aria-label="Sightline"><a href="/#features">${esc(t.navFeatures)}</a><a href="/blog/"${type === "website" ? ' aria-current="page"' : ""}>Blog</a></nav>
-  <a class="btn small" href="${esc(cfg.stores.chrome)}">${esc(t.get)}</a>
-</div></header>
+${header({ lang: "en", here: "blog", cta: [cfg.stores.chrome, t.get] })}
 <main id="main">${main}</main>
-<footer class="foot"><div class="wrap foot-in">
-  <a class="brand" href="/">${ICON_LIGHT}<span>Sightline</span></a>
-  <p>${esc(t.indep)}</p>
-  <nav class="foot-links" aria-label="Footer"><a href="/blog/">Blog</a><a href="/privacy.html">${esc(t.privacy)}</a><a href="mailto:${cfg.email}">${esc(t.contact)}</a></nav>
-</div></footer>
+${footer({ lang: "en", t, email: cfg.email })}
 </body>
 </html>
 `;
@@ -149,7 +143,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script
       title: p.seo, description: p.description, url, image: image(p), type: "article",
       ld: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, image: [image(p)], datePublished: p.date, dateModified: p.updated || p.date, inLanguage: "en-US", articleSection: p.tag, wordCount: p.words, mainEntityOfPage: url, author: { "@type": "Organization", name: "Sightline", url: site }, publisher }, crumbs(["Sightline", site], ["Blog", blogUrl], [p.title, url])],
       main: `<article class="article">
-<header class="wrap read"><p class="crumb"><a href="/blog/">Blog</a> · ${esc(p.tag)}</p><h1>${inline(p.title)}</h1><p class="by">By Sightline · <time datetime="${p.date}">${date(p.date)}</time> · ${p.minutes} min read</p></header>
+<header class="wrap read"><p class="crumb"><a href="/blog/">Blog</a> · ${esc(p.tag)}</p><h1>${inline(p.title)}</h1><p class="by">By ${esc(p.by || "Sightline")} · <time datetime="${p.date}">${date(p.date)}</time> · ${p.minutes} min read</p></header>
 <div class="wrap hero-pic">${cover(p.cover)}</div>
 <div class="wrap read body">${render(text.trim())}
 <section class="sources"><h2 id="sources">Sources</h2>${render(sources.trim())}</section>

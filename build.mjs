@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 import { BROWSER_ICONS } from "./browser-icons.mjs";
 import { buildBlog } from "./blog.mjs";
 import { buildGuide } from "./guide.mjs";
+import { buildCovers } from "./covers.mjs";
+import { ICON, ICON_COVERS, coversOf, footer, header } from "./shared.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
@@ -21,8 +23,6 @@ const LOCALE = { en: "en_US", ru: "ru_RU", es: "es_ES", pt: "pt_BR", de: "de_DE"
 const all = Object.fromEntries(cfg.langs.map((l) => [l, JSON.parse(readFileSync(join(ROOT, "i18n", `${l}.json`), "utf8"))]));
 
 
-const ICON = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
-const ICON_LIGHT = '<svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#3A3A3C"/><circle cx="78" cy="64" r="32" fill="#F5F5F7"/><polygon points="23,48 23,80 73,64" fill="#F0563C" stroke="#F0563C" stroke-width="18" stroke-linejoin="round"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 
@@ -110,22 +110,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="${href(lang)}">${ICON}<span>Sightline</span></a>
-    <nav class="nav" aria-label="Sightline">
-      <a href="#features">${esc(t.navFeatures)}</a>
-      <a href="#privacy">${esc(t.navPrivacy)}</a>
-      <a href="#faq">${esc(t.navFaq)}</a>
-      <a href="/blog/" hreflang="en">Blog</a>
-    </nav>
-    <details class="langs">
-      <summary aria-label="${esc(t.lang)}">${GLOBE}<span>${esc(t.langName)}</span></summary>
-      <div class="menu">${langLinks}</div>
-    </details>
-    <a class="btn small" href="${esc(chromeUrl)}">${esc(t.get)}</a>
-  </div>
-</header>
+${header({ lang, here: "sightline", cta: [chromeUrl, t.get], langs: `<details class="langs"><summary aria-label="${esc(t.lang)}">${GLOBE}<span>${esc(t.langName)}</span></summary><div class="menu">${langLinks}</div></details>` })}
 
 <main id="main">
   <section class="hero" id="get">
@@ -177,6 +162,18 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
     </div>
   </section>
 
+  <section class="why" id="why">
+    <div class="wrap">
+      <h2>${esc(t.whyT)}</h2>
+      <p class="lead">${esc(t.whyX)}</p>
+      <p class="go"><a href="/blog/youtube-as-a-tool/"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.whyLink)}</a></p>
+      <ul class="tools">
+        <li><a href="#features">${ICON}<span><b>Sightline</b>${esc(t.sightX)}</span></a></li>
+        <li><a href="${coversOf(lang)}"${lang === "en" || lang === "ru" ? "" : ' hreflang="en"'}>${ICON_COVERS}<span><b>Sightline Covers${cfg.covers.stores.chrome ? "" : `<em>${esc(t.soonTag)}</em>`}</b>${esc(t.coversX)}</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="features" id="features">
     <div class="wrap">
       <h2>${esc(t.ftitle)}</h2>
@@ -210,7 +207,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 
   <section class="privacy" id="privacy">
     <div class="wrap privacy-in">
-      <div class="big" data-par="-0.12">${ICON_LIGHT}</div>
+      <div class="big" data-par="-0.12">${ICON}</div>
       <div>
         <h2>${esc(t.s5t)}</h2>
         <p class="lead">${esc(t.s5x)}</p>
@@ -228,18 +225,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="brand" href="${href(lang)}">${ICON_LIGHT}<span>Sightline</span></a>
-    <p>${esc(t.indep)}</p>
-    <nav class="foot-links" aria-label="${esc(t.privacy)}">
-      <a href="${lang === "ru" ? "/ru/youtube-home-screen/" : "/youtube-home-screen/"}"${lang === "en" || lang === "ru" ? "" : ' hreflang="en"'}>${lang === "ru" ? "YouTube на экране «Домой»" : "YouTube on Home Screen"}</a>
-      <a href="/blog/" hreflang="en">Blog</a>
-      <a href="${base}privacy.html">${esc(t.privacy)}</a>
-      <a href="mailto:${cfg.email}">${esc(t.contact)}</a>
-    </nav>
-  </div>
-</footer>
+${footer({ lang, t, email: cfg.email })}
 </body>
 </html>
 `;
@@ -256,10 +242,11 @@ for (const l of cfg.langs) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page(l));
 }
-const blog = buildBlog({ ROOT, OUT, site, cfg, esc, ICON, ICON_LIGHT, t: all.en });
+const blog = buildBlog({ ROOT, OUT, site, cfg, esc, ICON, t: all.en });
 // tools/blog-og.sh просит обложки отдельными страницами, чтобы снять с них PNG.
 if (process.env.COVERS_DIR) for (const [slug, svg] of Object.entries(blog.covers)) writeFileSync(join(process.env.COVERS_DIR, `${slug}.html`), `<style>body{margin:0}svg{display:block;width:1200px;height:630px}</style>${svg}`);
-const guide = buildGuide({ OUT, site, cfg, esc, ICON, ICON_LIGHT, all });
+const guide = buildGuide({ OUT, site, cfg, esc, all });
+const covers = buildCovers({ OUT, site, cfg, esc, all });
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -268,9 +255,10 @@ ${cfg.langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${
   </url>`).join("\n")}
 ${blog.sitemap}
 ${guide}
+${covers}
   <url><loc>${site}privacy.html</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
 if (site.includes("USERNAME")) console.log("! В config.json ещё стоит USERNAME в siteUrl — замените на свой логин GitHub.");
-console.log(`✓ docs/: ${cfg.langs.length} языков + блог (${blog.posts.length}) + privacy.html, sitemap.xml`);
+console.log(`✓ docs/: ${cfg.langs.length} языков + Covers + гайд + блог (${blog.posts.length}) + privacy.html, sitemap.xml`);

@@ -68,5 +68,10 @@
     "firefox": "Firefox'a ekle",
     "edge": "Edge'e ekle",
     "safari": "Safari'ye ekle"
-  }
+  },
+  "whyT": "YouTube yeniden bir araç olsun",
+  "whyX": "Sonsuz akış, otomatik oynatma ve bağıran küçük resimler biraz slot makinesi gibi çalışır: hep bir tane daha vardır, duracak bir yer yoktur. Bunun fazla dikkat dağıtıcı olduğunu düşünüyoruz. Bu yüzden onları kapatan küçük araçlar yapıyoruz.",
+  "whyLink": "Bunu neden yapıyoruz (İngilizce)",
+  "sightX": "Shorts’u, önerileri, otomatik oynatmayı ve sonsuz akışı gizler.",
+  "coversX": "Bağıran küçük resimlerin yerine sakin kapaklar koyar."
 }

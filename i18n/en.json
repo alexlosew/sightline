@@ -68,5 +68,10 @@
   },
   "addChrome": "Add to Chrome",
   "scrollHint": "Scroll — and switch the noise off",
-  "soonTag": "Soon"
+  "soonTag": "Soon",
+  "whyT": "YouTube should be a tool again",
+  "whyX": "An endless feed, autoplay and loud thumbnails work a lot like a slot machine: there is always one more, and no natural place to stop. We think that is too many distractions. So we make small tools that switch them off.",
+  "whyLink": "Why we’re making this",
+  "sightX": "Hides Shorts, recommendations, autoplay and the endless feed.",
+  "coversX": "Replaces loud thumbnails with calm covers."
 }

@@ -31,7 +31,6 @@
 .two .desk { grid-column: 1 / -1; width: 100%; height: auto; margin-top: 16px; border-radius: var(--radius); border: 1.5px solid var(--line); }
 
 @media (max-width: 900px) {
-  .nav.show { display: flex; }
   .g-hero { gap: 36px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two { grid-template-columns: minmax(0, 1fr); margin-top: 72px; padding-top: 40px; }
@@ -43,4 +42,3 @@
   .steps li { grid-template-columns: minmax(0, 1fr); }
   .steps .phone { width: min(260px, 100%); margin-inline: auto; order: 2; }
 }
-@media (max-width: 420px) { .nav.show { gap: 14px; } .nav.show a:first-child { display: none; } }

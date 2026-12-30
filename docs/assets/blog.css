@@ -1,5 +1,4 @@
 /* Блог: список и статья. Общие цвета и шапка — в styles.css. */
-.nav a[aria-current] { color: var(--ink); font-weight: 600; }
 .blog-index { padding: 72px 0 110px; }
 .blog-index header { max-width: 720px; margin-bottom: 56px; }
 .blog-index h1, .article h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; font-weight: 800; }
@@ -51,7 +50,6 @@
 .more > h2 { margin-bottom: 28px; font-size: 34px; font-weight: 800; }
 
 @media (max-width: 900px) {
-  .nav.show { display: flex; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post.first a { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }

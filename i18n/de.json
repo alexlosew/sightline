@@ -62,5 +62,10 @@
   },
   "addChrome": "Zu Chrome hinzufügen",
   "scrollHint": "Scrolle – und schalte den Lärm ab",
-  "soonTag": "Bald"
+  "soonTag": "Bald",
+  "whyT": "YouTube soll wieder ein Werkzeug sein",
+  "whyX": "Endloser Feed, Autoplay und schrille Thumbnails funktionieren fast wie ein Spielautomat: Es kommt immer noch eins, und nirgends ist ein Punkt zum Aufhören. Wir finden, das sind zu viele Ablenkungen. Deshalb bauen wir kleine Werkzeuge, die sie abschalten.",
+  "whyLink": "Warum wir das machen (auf Englisch)",
+  "sightX": "Blendet Shorts, Empfehlungen, Autoplay und den endlosen Feed aus.",
+  "coversX": "Ersetzt schrille Thumbnails durch ruhige Cover."
 }

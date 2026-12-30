@@ -143,7 +143,8 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://sightlinefocus.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sightlinefocus.com/ko/"/>
   </url>
-  <url><loc>https://sightlinefocus.com/blog/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://sightlinefocus.com/blog/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://sightlinefocus.com/blog/youtube-as-a-tool/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://sightlinefocus.com/blog/doomscrolling-psychology/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://sightlinefocus.com/blog/phone-on-the-desk/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://sightlinefocus.com/blog/phone-notifications-focus/</loc><lastmod>2026-12-15</lastmod></url>
@@ -166,5 +167,8 @@
   <url><loc>https://sightlinefocus.com/blog/enough/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://sightlinefocus.com/youtube-home-screen/</loc><lastmod>2026-12-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sightlinefocus.com/youtube-home-screen/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sightlinefocus.com/ru/youtube-home-screen/"/></url>
   <url><loc>https://sightlinefocus.com/ru/youtube-home-screen/</loc><lastmod>2026-12-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sightlinefocus.com/youtube-home-screen/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sightlinefocus.com/ru/youtube-home-screen/"/></url>
+  <url><loc>https://sightlinefocus.com/covers/</loc><lastmod>2026-12-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sightlinefocus.com/covers/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sightlinefocus.com/ru/covers/"/></url>
+  <url><loc>https://sightlinefocus.com/ru/covers/</loc><lastmod>2026-12-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sightlinefocus.com/covers/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sightlinefocus.com/ru/covers/"/></url>
+  <url><loc>https://sightlinefocus.com/covers-privacy.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://sightlinefocus.com/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
