@@ -55,7 +55,7 @@ A good tool waits until you need it. It does the job. Then you put it down, and 
 
 A search box works like that. You say what you want, you get a list, you choose. So does a playlist somebody put together with care, or a channel you subscribed to on purpose. All of this is already in YouTube. It is just surrounded by a lot of other things.
 
-That is why I don't try to add anything. [Sightline](/) hides the feed, Shorts, recommendations and autoplay, so what you see first is a search page. [Sightline Covers](/covers/) deals with thumbnails: it puts the same calm cover on every video, so you can choose by the title. It is not out yet, but it will be soon. Both are free, and neither collects anything about you.
+That is why I don't try to add anything. [Sightline](/hide-youtube-shorts/) hides the feed, Shorts, recommendations and autoplay, so what you see first is a search page. [Sightline Covers](/covers/) deals with thumbnails: it puts the same calm cover on every video, so you can choose by the title. Both are free, and neither collects anything about you.
 
 They won't give you more willpower, and I can't promise you a number of saved hours. They remove a few invitations. What you do with the quiet is up to you.
 

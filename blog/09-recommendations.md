@@ -41,7 +41,7 @@ All of these adjust the feed. The other way is to enter YouTube through a differ
 - **Bookmark your subscriptions page** and open that instead of the home page. You see what you chose, in order, and it ends.
 - **Go to a search directly.** Many browsers let you search a site from the address bar.
 - **Keep a Watch later list.** When something looks interesting at a bad moment, save it. Half of it will not look interesting on Saturday.
-- **Hide the feed.** Browser extensions can remove the home feed, the column beside the video and the suggestions at the end. We make [Sightline](/) for this, it is free, and there are good alternatives.
+- **Hide the feed.** Browser extensions can remove the home feed, the column beside the video and the suggestions at the end. We make [Sightline](/hide-youtube-shorts/) for this, it is free, and there are good alternatives.
 
 ## Expect some noise
 

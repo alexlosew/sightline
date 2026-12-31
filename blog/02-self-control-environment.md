@@ -46,7 +46,7 @@ In a follow-up experiment the researchers looked at which part did the work. The
 
 Pick the one place where you lose time most often and change the place, not yourself.
 
-If it is the phone in bed, charge it in the kitchen. If it is a site that opens by itself as you type the first letter, remove it from the browser history and bookmarks. If it is the YouTube home page, make it open on something else. You can do that by bookmarking your subscriptions or a playlist, or by hiding the feed with an extension. We make [one of those](/), and there are others.
+If it is the phone in bed, charge it in the kitchen. If it is a site that opens by itself as you type the first letter, remove it from the browser history and bookmarks. If it is the YouTube home page, make it open on something else. You can do that by bookmarking your subscriptions or a playlist, or by hiding the feed with an extension. We make [one of those](/hide-youtube-shorts/), and there are others.
 
 Then leave it alone for two weeks. The change should feel slightly boring. It is working when you stop thinking about it.
 

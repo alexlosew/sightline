@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Собирает лендинг Sightline в папку docs/ (её отдаёт GitHub Pages).
+// Собирает сайт Sightline в папку docs/ (её отдаёт GitHub Pages).
 //   node build.mjs
 // Тексты — i18n/<язык>.json, настройки (адрес сайта, ссылки на магазины) — config.json.
 // Английская версия лежит в корне, остальные — в docs/<язык>/.
@@ -11,7 +11,8 @@ import { BROWSER_ICONS } from "./browser-icons.mjs";
 import { buildBlog } from "./blog.mjs";
 import { buildGuide } from "./guide.mjs";
 import { buildCovers } from "./covers.mjs";
-import { ICON, ICON_COVERS, coversOf, footer, header } from "./shared.mjs";
+import { buildHome } from "./home.mjs";
+import { ICON, coversOf, esc, footer, header, homeOf, langLinks, langMenu, shortsOf } from "./shared.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "docs");
@@ -24,17 +25,14 @@ const all = Object.fromEntries(cfg.langs.map((l) => [l, JSON.parse(readFileSync(
 
 
 const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const pathOf = (l) => (l === cfg.defaultLang ? "" : `${l}/`);
 
-function page(lang) {
+// Лендинг «скрыть Shorts и рекомендации»: docs/hide-youtube-shorts/ и docs/<язык>/hide-youtube-shorts/.
+function shortsPage(lang) {
   const t = all[lang];
   const u = t.ui;
-  const base = lang === cfg.defaultLang ? "./" : "../";
-  const href = (l) => base + pathOf(l);
-  const url = site + pathOf(lang);
+  const base = "/";
+  const url = site + shortsOf(lang).slice(1);
 
   const chromeUrl = cfg.stores.chrome || "#get";
   // Кнопки магазинов: «Установить в Chrome» → «Установить в Firefox» и т.д. Без ссылки в config.json — тег «Скоро».
@@ -61,9 +59,9 @@ function page(lang) {
   const faq = qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
 
-  const langLinks = cfg.langs.map((l) => `<a href="${href(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(all[l].langName)}</a>`).join("");
-  const alternates = cfg.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${site + pathOf(l)}">`).join("\n") +
-    `\n<link rel="alternate" hreflang="x-default" href="${site}">`;
+  const links = langLinks({ cfg, all, lang, to: shortsOf });
+  const alternates = cfg.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${site + shortsOf(l).slice(1)}">`).join("\n") +
+    `\n<link rel="alternate" hreflang="x-default" href="${site + shortsOf("en").slice(1)}">`;
 
   const ld = {
     "@context": "https://schema.org",
@@ -103,6 +101,7 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}assets/styles.css">
+<link rel="stylesheet" href="${base}assets/covers.css">
 <script>document.documentElement.classList.remove("no-js")</script>
 <script src="${base}assets/site.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -110,12 +109,12 @@ ${cfg.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alte
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header({ lang, here: "sightline", cta: [chromeUrl, t.get], langs: `<details class="langs"><summary aria-label="${esc(t.lang)}">${GLOBE}<span>${esc(t.langName)}</span></summary><div class="menu">${langLinks}</div></details>` })}
+${header({ lang, here: "shorts", cta: [chromeUrl, t.get], langs: langMenu({ cfg, all, lang, to: shortsOf }) })}
 
 <main id="main">
   <section class="hero" id="get">
     <div class="wrap hero-copy">
-      <h1 class="reveal">${esc(t.tag)}</h1>
+      <h1 class="reveal">${esc(t.sH1)}</h1>
       <p class="lead reveal">${esc(t.hero)}</p>
       <div class="stores reveal">${stores}</div>
       <p class="free reveal">${esc(t.free)}</p>
@@ -162,18 +161,6 @@ ${header({ lang, here: "sightline", cta: [chromeUrl, t.get], langs: `<details cl
     </div>
   </section>
 
-  <section class="why" id="why">
-    <div class="wrap">
-      <h2>${esc(t.whyT)}</h2>
-      <p class="lead">${esc(t.whyX)}</p>
-      <p class="go"><a href="/blog/youtube-as-a-tool/"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.whyLink)}</a></p>
-      <ul class="tools">
-        <li><a href="#features">${ICON}<span><b>Sightline</b>${esc(t.sightX)}</span></a></li>
-        <li><a href="${coversOf(lang)}"${lang === "en" || lang === "ru" ? "" : ' hreflang="en"'}>${ICON_COVERS}<span><b>Sightline Covers${cfg.covers.stores.chrome ? "" : `<em>${esc(t.soonTag)}</em>`}</b>${esc(t.coversX)}</span></a></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="features" id="features">
     <div class="wrap">
       <h2>${esc(t.ftitle)}</h2>
@@ -212,7 +199,7 @@ ${header({ lang, here: "sightline", cta: [chromeUrl, t.get], langs: `<details cl
         <h2>${esc(t.s5t)}</h2>
         <p class="lead">${esc(t.s5x)}</p>
         <h3>${esc(t.langs)}</h3>
-        <div class="lang-chips">${langLinks}</div>
+        <div class="lang-chips">${links}</div>
       </div>
     </div>
   </section>
@@ -223,6 +210,8 @@ ${header({ lang, here: "sightline", cta: [chromeUrl, t.get], langs: `<details cl
       ${faq}
     </div>
   </section>
+
+  <section class="pair"><div class="wrap"><div class="pair-in"><div><h2>${esc(t.pairT)}</h2><p class="lead">Sightline Covers. ${esc(t.coversX)}</p></div><a class="btn" href="${coversOf(lang)}"${lang === "en" || lang === "ru" ? "" : ' hreflang="en"'}>${esc(t.moreEn)}</a></div></div></section>
 </main>
 
 ${footer({ lang, t, email: cfg.email })}
@@ -238,10 +227,11 @@ for (const f of ["privacy.html", "covers-privacy.html"]) writeFileSync(join(OUT,
 writeFileSync(join(OUT, ".nojekyll"), "");
 if (cfg.customDomain) writeFileSync(join(OUT, "CNAME"), cfg.customDomain + "\n");
 for (const l of cfg.langs) {
-  const dir = join(OUT, pathOf(l));
+  const dir = join(OUT, shortsOf(l).slice(1));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), page(l));
+  writeFileSync(join(dir, "index.html"), shortsPage(l));
 }
+buildHome({ OUT, site, cfg, all, LOCALE });
 const blog = buildBlog({ ROOT, OUT, site, cfg, esc, ICON, t: all.en });
 // tools/blog-og.sh просит обложки отдельными страницами, чтобы снять с них PNG.
 if (process.env.COVERS_DIR) for (const [slug, svg] of Object.entries(blog.covers)) writeFileSync(join(process.env.COVERS_DIR, `${slug}.html`), `<style>body{margin:0}svg{display:block;width:1200px;height:630px}</style>${svg}`);
@@ -250,9 +240,9 @@ const covers = buildCovers({ OUT, site, cfg, esc, all });
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${cfg.langs.map((l) => `  <url><loc>${site + pathOf(l)}</loc><lastmod>${today}</lastmod>
-${cfg.langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${site + pathOf(a)}"/>`).join("\n")}
-  </url>`).join("\n")}
+${[homeOf, shortsOf].flatMap((to) => cfg.langs.map((l) => `  <url><loc>${site + to(l).slice(1)}</loc><lastmod>${today}</lastmod>
+${cfg.langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${site + to(a).slice(1)}"/>`).join("\n")}
+  </url>`)).join("\n")}
 ${blog.sitemap}
 ${guide}
 ${covers}
@@ -261,4 +251,4 @@ ${covers}
 `);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
 if (site.includes("USERNAME")) console.log("! В config.json ещё стоит USERNAME в siteUrl — замените на свой логин GitHub.");
-console.log(`✓ docs/: ${cfg.langs.length} языков + Covers + гайд + блог (${blog.posts.length}) + privacy.html, sitemap.xml`);
+console.log(`✓ docs/: ${cfg.langs.length} языков (главная и лендинг) + Covers + гайд + блог (${blog.posts.length}) + privacy.html, sitemap.xml`);

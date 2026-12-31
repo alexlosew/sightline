@@ -10,6 +10,8 @@ node build.mjs
 ```
 
 - тексты — `i18n/<язык>.json` (английский — в корне сайта, остальные — `/ru/`, `/ja/` …);
+- главная (о проекте, два расширения, автор) — `home.mjs`, стили `assets/home.css`;
+- лендинг «скрыть Shorts и рекомендации» (`/hide-youtube-shorts/`, `/<язык>/hide-youtube-shorts/`) — `build.mjs`;
 - страница Sightline Covers (`/covers/`, `/ru/covers/`) — `covers.mjs`, стили `assets/covers.css`, картинка для ссылок — `tools/covers-og.sh`;
 - шапка и подвал всех страниц — `shared.mjs`;
 - адрес сайта, почта и ссылки на магазины — `config.json`;
@@ -28,4 +30,4 @@ node build.mjs
 ## Когда расширение появится в магазинах
 
 Впишите ссылки в `config.json` → `stores` и пересоберите: кнопки «Скоро» станут ссылками «Установить».
-Для Sightline Covers — `config.json` → `covers.stores`; в статье `blog/21-youtube-as-a-tool.md` уберите фразу «It is not out yet».
+Для Sightline Covers — `config.json` → `covers.stores`.

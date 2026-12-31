@@ -46,7 +46,7 @@ It takes about ten minutes more than just watching.
 
 A lecture hall has no posters for other lectures on the walls. A video page does, and some of them are very good posters.
 
-Open the video in a window of its own, in full screen. Save good courses to a playlist and start from there, so you don't pass through the home page. If you study with YouTube every day, hide the recommendations during study time. Our [extension does that](/), and so do a few others.
+Open the video in a window of its own, in full screen. Save good courses to a playlist and start from there, so you don't pass through the home page. If you study with YouTube every day, hide the recommendations during study time. Our [extension does that](/hide-youtube-shorts/), and so do a few others.
 
 ## Is it enough?
 

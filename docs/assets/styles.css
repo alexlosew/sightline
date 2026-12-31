@@ -221,18 +221,9 @@ p { margin: 0; text-wrap: pretty; }
 .s4 .seg .o1 { color: #1d1d1f; }
 
 
-/* ---------- зачем всё это и два расширения ---------- */
-.why { padding: 120px 0; background: var(--card); }
-.why h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.02; font-weight: 800; max-width: 14em; }
 .go { margin-top: 24px; font-weight: 600; }
 .go a { text-underline-offset: 4px; }
 .privacy .go a { color: var(--paper); }
-.tools { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.tools a { display: flex; align-items: center; gap: 22px; height: 100%; padding: 28px; border-radius: var(--radius); background: var(--paper); color: var(--ink-2); text-decoration: none; }
-.tools a:hover { background: var(--paper-2); color: var(--ink-2); }
-.tools svg { flex: none; width: 72px; height: 72px; }
-.tools b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 4px; color: var(--ink); font: 800 24px/1.15 var(--display); letter-spacing: -0.02em; }
-.tools em { padding: 4px 8px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 11px/1 var(--text); letter-spacing: 0.02em; }
 
 /* ---------- возможности ---------- */
 .features { padding: 96px 0; background: var(--paper-2); }
@@ -305,17 +296,14 @@ p { margin: 0; text-wrap: pretty; }
   /* сайт из нескольких страниц: на телефоне разделы видны второй строкой */
   :root { --top: 112px; }
   .top-in { flex-wrap: wrap; gap: 0 12px; min-height: var(--top); padding-top: 8px; align-content: center; }
-  .nav { order: 3; flex-basis: 100%; margin: 0; gap: 4px; }
-  .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 18px; }
+  .nav { order: 3; flex-basis: 100%; margin: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding-right: 18px; }
   .brand { margin-right: auto; }
   .control-in, .privacy-in { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .feature:first-child { grid-row: auto; min-height: 340px; }
   .privacy .big { max-width: 200px; }
-  .features, .control, .privacy, .faq, .why { padding: 72px 0; }
-  .tools { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
-  .tools a { padding: 20px; gap: 16px; }
-  .tools svg { width: 56px; height: 56px; }
+  .features, .control, .privacy, .faq { padding: 72px 0; }
 }
 @media (max-width: 520px) {
   .top .btn.small { display: none; }

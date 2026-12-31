@@ -147,7 +147,7 @@ ${footer({ lang: "en", t, email: cfg.email })}
 <div class="wrap hero-pic">${cover(p.cover)}</div>
 <div class="wrap read body">${render(text.trim())}
 <section class="sources"><h2 id="sources">Sources</h2>${render(sources.trim())}</section>
-<aside class="about"><p><strong>Who writes this.</strong> Sightline is a free browser extension that hides the YouTube feed, Shorts and recommendations. We have an interest in the subject, so we link to the studies and you can check them yourself. <a href="/">See what it does</a></p></aside></div>
+<aside class="about"><p><strong>Who writes this.</strong> Sightline is a free browser extension that hides the YouTube feed, Shorts and recommendations. We have an interest in the subject, so we link to the studies and you can check them yourself. <a href="/hide-youtube-shorts/">See what it does</a></p></aside></div>
 </article>
 <section class="wrap more"><h2>Read next</h2><ul class="posts">${p.related.map((r) => card(bySlug[r], "h3")).join("")}</ul></section>`
     }));

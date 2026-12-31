@@ -4,13 +4,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { BROWSER_ICONS } from "./browser-icons.mjs";
-import { ICON_COVERS, coversOf, footer, header, homeOf } from "./shared.mjs";
+import { ICON_COVERS, coversOf, esc, footer, header, shortsOf } from "./shared.mjs";
 
 const WHY = "/blog/youtube-as-a-tool/";
 const CATS = { lecture: [214, "Lecture", "Лекция"], tutorial: [172, "Tutorial", "Гайд"], explainer: [234, "Explainer", "Разбор"], documentary: [140, "Documentary", "Документалка"], talk: [252, "Talk", "Презентация"], interview: [272, "Interview", "Интервью"], podcast: [292, "Podcast", "Подкаст"], review: [190, "Review", "Обзор"], standup: [42, "Stand-up", "Стендап"], music: [318, "Music", "Музыка"], gaming: [104, "Gaming", "Игры"], fastfood: [9, "Fast food", "Фастфуд"] };
 
 // [заголовок как был, как стал, текст обложки, категория, длительность, канал, надпись на превью]
-const VIDEOS = {
+export const VIDEOS = {
   en: [
     ["I QUIT SUGAR FOR 100 DAYS AND THIS HAPPENED 😱😱", "I quit sugar for 100 days and this happened", "", "", "18:42", "Daily Experiment", "100 DAYS"],
     ["Lecture 4: How memory works, encoding and forgetting", "", "", "lecture", "1:12:05", "Open Campus", "MEMORY?!"],
@@ -37,42 +37,42 @@ const VIDEOS = {
 
 const T = {
   en: {
-    title: "Sightline Covers: Calm YouTube Thumbnails",
+    title: "Sightline Covers: Hide Clickbait YouTube Thumbnails",
     description: "Replace clickbait YouTube thumbnails with calm, uniform covers and read titles without caps and emojis. A free browser extension. No account, no tracking.",
-    h1: "YouTube without the shouting",
-    lead: "Sightline Covers replaces loud thumbnails with calm, uniform covers. You choose a video by what it is about, not by who shouts the loudest.",
+    h1: "Hide clickbait thumbnails on YouTube",
+    lead: "Sightline Covers is a free browser extension that puts the same simple cover on every video. No shocked faces, no red arrows, no AI-made pictures. You read the titles and decide what you really want to watch.",
     add: "Add to Chrome", addSafari: "Add to Safari", soon: "Soon", get: "Get Covers", free: "Free · No account · No tracking",
-    hint: "Scroll — and turn the volume down", demo: "The same feed with and without covers",
+    hint: "Scroll to see what changes", demo: "The same feed with and without covers",
     on: "Covers", calm: "Titles without caps and emojis", dimT: "Dim categories", dimH: "These videos stay in the feed but fade into the background.", peek: "Show the original thumbnail on hover", watch: "Covers next to the video player",
-    whyT: "A thumbnail has one job: to win your click",
-    whyX: ["A shocked face, a red arrow, a promise in capital letters. Each one asks for a little attention, and a page of them asks for a lot, before you have chosen anything.", "We think that is too many distractions for a page where you came to find something. When every video looks the same, what is left is the title and the length, and those are what you need to choose."],
+    whyT: "Every video gets the same weight",
+    whyX: ["Many thumbnails are made for one thing: to get your click. The brightest picture wins, even when the video isn’t what you wanted. AI has made such pictures quick and easy to produce.", "With Covers, every video looks the same, so no picture pulls you in. You see the title, the length and sometimes the type of video. That is enough to think for a second and choose. Or to close the page if nothing interests you."],
     whyL: "Read why we’re making this",
     ft: "What changes on the page",
-    f: [["One calm cover for every video", "The title, the length and, when we can recognize it, the type: lecture, tutorial, review, podcast and others."], ["Titles you can actually read", "No all caps, no emojis, no rows of exclamation marks. The words stay the same."], ["Less of what you skip", "Dim the categories you don’t need. “Fast food”, our name for pranks and shock titles, is dimmed from the start. The videos stay in the feed, just quieter."], ["The original is one hover away", "Point at a cover and the author’s thumbnail comes back."], ["Everywhere you browse", "Home, search, subscriptions, channels and the column next to the player. Light and dark theme."]],
-    tuneT: "Yours to tune", tuneX: "Every option has its own switch. One master switch brings the usual YouTube back.",
-    pvT: "Private by design", pvX: "No account, no analytics, no server. Titles are read and rewritten right on the page, and nothing leaves your browser.",
-    pairT: "Works well with Sightline", pairX: "Sightline hides Shorts, recommendations and the feed. Covers calms down the videos that are still on the page. Use one or both.", pairL: "See Sightline",
+    f: [["One calm cover for every video", "The title, the length and, when we can recognize it, the type: lecture, tutorial, review, podcast and others."], ["Titles that are easy to read", "No all caps, no emojis, no rows of exclamation marks. The words stay the same."], ["Less of what you skip", "Dim the categories you don’t need. “Fast food”, our name for pranks and shock titles, is dimmed from the start. The videos stay in the feed, just quieter."], ["The original is one hover away", "Point at a cover and the author’s thumbnail comes back."], ["Everywhere you browse", "Home, search, subscriptions, channels and the column next to the player. Light and dark theme."]],
+    tuneT: "You choose the settings", tuneX: "Every option has its own switch. One master switch brings the usual YouTube back.",
+    pvT: "Your data stays with you", pvX: "No account, no analytics, no server. Titles are read and rewritten right on the page, and nothing leaves your browser.",
+    pairT: "Works well with Sightline", pairX: "Sightline hides Shorts, recommendations and the feed. Covers replaces the thumbnails of the videos that are still on the page. Use one or both.", pairL: "See Sightline",
     faq: "Questions",
     qa: [["Is it free?", "Yes. Everything on this page is free."], ["Does it change videos or block ads?", "No. Covers only changes how thumbnails and titles look on your screen. Videos, ads and the player stay as they are."], ["How does it know what a video is about?", "By keywords in the title and the channel name, in English and Russian. When it isn’t sure, it shows no label. No AI is involved."], ["What does it do with a clickbait title?", "It removes caps, emojis and extra exclamation marks. It doesn’t rewrite the title or check whether the promise is true."], ["How do I see the original thumbnail?", "Hover over a cover. You can turn this off in the settings, and the main switch brings all thumbnails back."], ["I installed it and nothing changed. Why?", "Refresh the YouTube tabs that were open before you installed the extension."], ["Which browsers will it work in?", "Chrome comes first. A Safari version for Mac is in the works."]],
     qaLive: "Chrome. A Safari version for Mac is in the works.",
     indep: "Sightline Covers is an independent project and is not affiliated with, endorsed or sponsored by YouTube or Google.", langName: "English", langLabel: "Language", sample: "Why the brain forgets"
   },
   ru: {
-    title: "Sightline Covers: спокойные превью YouTube",
+    title: "Sightline Covers: YouTube без кликбейтных превью",
     description: "Заменяет кликбейтные превью YouTube спокойными одинаковыми обложками, убирает из заголовков капс и эмодзи. Бесплатное расширение без аккаунта и слежки.",
-    h1: "YouTube, который не кричит",
-    lead: "Sightline Covers заменяет громкие превью спокойными одинаковыми обложками. Вы выбираете видео по содержанию, а не по тому, кто громче крикнул.",
+    h1: "YouTube без кликбейтных превью",
+    lead: "Sightline Covers — бесплатное расширение, которое ставит на все видео одинаковые простые обложки. Без удивлённых лиц, красных стрелок и картинок от нейросети. Вы читаете заголовки и сами решаете, что действительно хотите посмотреть.",
     add: "Установить в Chrome", addSafari: "Установить в Safari", soon: "Скоро", get: "Установить Covers", free: "Бесплатно · Без аккаунта · Без слежки",
-    hint: "Листайте, и станет тише", demo: "Одна и та же лента с обложками и без них",
+    hint: "Листайте, чтобы увидеть разницу", demo: "Одна и та же лента с обложками и без них",
     on: "Обложки", calm: "Заголовки без капса и эмодзи", dimT: "Приглушать категории", dimH: "Такие видео остаются в ленте, но уходят на задний план.", peek: "Оригинальное превью при наведении", watch: "Обложки рядом с плеером",
-    whyT: "У превью одна задача: получить ваш клик",
-    whyX: ["Удивлённое лицо, красная стрелка, обещание большими буквами. Каждое превью просит немного внимания, а целая страница просит много, хотя вы ещё ничего не выбрали.", "Нам кажется, что это слишком много отвлечений для страницы, куда приходят что-то найти. Когда все видео выглядят одинаково, остаются заголовок и длительность. Их и достаточно, чтобы выбрать."],
+    whyT: "У всех видео одинаковый вес",
+    whyX: ["Многие превью сделаны только для того, чтобы вы нажали. Выигрывает самая яркая картинка, даже если видео вам не нужно. С нейросетями делать такие картинки стало быстро и просто.", "С Covers все видео выглядят одинаково, и ни одна картинка не тянет на себя. Вы видите заголовок, длительность и иногда тип видео. Этого достаточно, чтобы на секунду задуматься и выбрать. Или закрыть страницу, если ничего не интересно."],
     whyL: "Почему мы это делаем (на английском)",
     ft: "Что меняется на странице",
     f: [["Одна спокойная обложка для всех", "Заголовок, длительность и, если удалось определить, тип видео: лекция, гайд, обзор, подкаст и другие."], ["Заголовки, которые можно читать", "Без капса, эмодзи и рядов восклицательных знаков. Слова остаются теми же."], ["Меньше того, что вы пропускаете", "Приглушите ненужные категории. «Фастфуд», то есть пранки и «шок»-заголовки, приглушён сразу. Видео останутся в ленте, просто тише."], ["Оригинал рядом", "Наведите курсор на обложку, и вернётся превью автора."], ["Везде, где вы выбираете", "Главная, поиск, подписки, каналы и колонка рядом с плеером. Светлая и тёмная тема."]],
     tuneT: "Настройте под себя", tuneX: "У каждой функции свой переключатель. Один общий возвращает обычный YouTube.",
-    pvT: "Приватность по умолчанию", pvX: "Без аккаунта, аналитики и сервера. Заголовки обрабатываются прямо на странице, данные не покидают браузер.",
-    pairT: "Хорошо работает вместе с Sightline", pairX: "Sightline скрывает Shorts, рекомендации и ленту. Covers успокаивает те видео, что остались на странице. Можно поставить одно или оба.", pairL: "Посмотреть Sightline",
+    pvT: "Ваши данные остаются у вас", pvX: "Без аккаунта, аналитики и сервера. Заголовки обрабатываются прямо на странице, данные не покидают браузер.",
+    pairT: "Хорошо работает вместе с Sightline", pairX: "Sightline скрывает Shorts, рекомендации и ленту. Covers заменяет превью у тех видео, что остались на странице. Можно поставить одно или оба.", pairL: "Посмотреть Sightline",
     faq: "Вопросы",
     qa: [["Это бесплатно?", "Да. Всё, что описано на этой странице, бесплатно."], ["Covers меняет видео или блокирует рекламу?", "Нет. Меняется только вид превью и заголовков на вашем экране. Видео, реклама и плеер остаются как есть."], ["Как расширение понимает, о чём видео?", "По ключевым словам в заголовке и названии канала, на русском и английском. Если уверенности нет, метки не будет. ИИ не используется."], ["Что происходит с кликбейтным заголовком?", "Из него уходят капс, эмодзи и лишние восклицательные знаки. Расширение не переписывает заголовок и не проверяет, правда ли в нём."], ["Как увидеть оригинальное превью?", "Наведите курсор на обложку. Это можно отключить в настройках, а общий переключатель вернёт все превью."], ["Я установил расширение, и ничего не изменилось. Почему?", "Обновите вкладки YouTube, которые были открыты до установки."], ["В каких браузерах будет работать?", "Сначала в Chrome. Версия для Safari на Mac в работе."]],
     qaLive: "В Chrome. Версия для Safari на Mac в работе.",
@@ -80,14 +80,15 @@ const T = {
   }
 };
 
-export function buildCovers({ OUT, site, cfg, esc, all }) {
+// Кричащее превью: выдуманное лицо, стрелка и надпись.
+export const thumb = (i, word) => {
+  const hue = [350, 28, 265, 195, 140, 48, 320, 215, 10][i], face = i % 3 !== 1;
+  return `<svg class="loud" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg${i}" x2="1" y2="1"><stop stop-color="hsl(${hue},88%,56%)"/><stop offset="1" stop-color="hsl(${(hue + 60) % 360},80%,32%)"/></linearGradient></defs><rect width="320" height="180" fill="url(#lg${i})"/><circle cx="${210 + i * 5}" cy="62" r="66" fill="hsl(${(hue + 180) % 360},75%,60%)" opacity=".55"/>${face ? `<ellipse cx="242" cy="114" rx="56" ry="68" fill="#E3B48C"/><circle cx="224" cy="100" r="11" fill="#fff"/><circle cx="260" cy="100" r="11" fill="#fff"/><circle cx="224" cy="101" r="5" fill="#222"/><circle cx="260" cy="101" r="5" fill="#222"/><ellipse cx="242" cy="145" rx="13" ry="17" fill="#5A1D1D"/>` : ""}${i % 2 === 0 ? `<path d="M118 34l52 34-9 14-52-34-9 14-12-40 41-2z" transform="rotate(180 128 58)" fill="#F33" stroke="#fff" stroke-width="4"/>` : ""}<text x="16" y="150" font-family="Impact,'Arial Black',sans-serif" font-weight="900" font-size="${word.length > 7 ? 38 : 50}" fill="#FFEB3B" stroke="#000" stroke-width="6" paint-order="stroke">${esc(word)}</text></svg>`;
+};
+export const cover = (text, cat, dur, li) => `<span class="fc-cover"${cat ? ` style="--fc-h:${CATS[cat][0]}"` : " data-gray"}${cat === "fastfood" ? " data-accent" : ""}><span class="fc-in"><span class="fc-top">${cat ? `<span class="fc-tag"><i class="fc-dot"></i>${CATS[cat][li]}</span>` : ""}<span class="fc-dur">${dur}</span></span><span class="fc-text"><span class="fc-l1">${esc(text)}</span></span></span></span>`;
+
+export function buildCovers({ OUT, site, cfg, all }) {
   const stores = cfg.covers?.stores || {};
-  // Кричащее превью: выдуманное лицо, стрелка и надпись.
-  const thumb = (i, word) => {
-    const hue = [350, 28, 265, 195, 140, 48, 320, 215, 10][i], face = i % 3 !== 1;
-    return `<svg class="loud" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg${i}" x2="1" y2="1"><stop stop-color="hsl(${hue},88%,56%)"/><stop offset="1" stop-color="hsl(${(hue + 60) % 360},80%,32%)"/></linearGradient></defs><rect width="320" height="180" fill="url(#lg${i})"/><circle cx="${210 + i * 5}" cy="62" r="66" fill="hsl(${(hue + 180) % 360},75%,60%)" opacity=".55"/>${face ? `<ellipse cx="242" cy="114" rx="56" ry="68" fill="#E3B48C"/><circle cx="224" cy="100" r="11" fill="#fff"/><circle cx="260" cy="100" r="11" fill="#fff"/><circle cx="224" cy="101" r="5" fill="#222"/><circle cx="260" cy="101" r="5" fill="#222"/><ellipse cx="242" cy="145" rx="13" ry="17" fill="#5A1D1D"/>` : ""}${i % 2 === 0 ? `<path d="M118 34l52 34-9 14-52-34-9 14-12-40 41-2z" transform="rotate(180 128 58)" fill="#F33" stroke="#fff" stroke-width="4"/>` : ""}<text x="16" y="150" font-family="Impact,'Arial Black',sans-serif" font-weight="900" font-size="${word.length > 7 ? 38 : 50}" fill="#FFEB3B" stroke="#000" stroke-width="6" paint-order="stroke">${esc(word)}</text></svg>`;
-  };
-  const cover = (text, cat, dur, li) => `<span class="fc-cover"${cat ? ` style="--fc-h:${CATS[cat][0]}"` : " data-gray"}${cat === "fastfood" ? " data-accent" : ""}><span class="fc-in"><span class="fc-top">${cat ? `<span class="fc-tag"><i class="fc-dot"></i>${CATS[cat][li]}</span>` : ""}<span class="fc-dur">${dur}</span></span><span class="fc-text"><span class="fc-l1">${esc(text)}</span></span></span></span>`;
   const COLORS = ["#43A047", "#3FA572", "#C0A93B", "#69A53B", "#7E3DA8", "#A53F5B", "#C2653A", "#3FA58F", "#43A06B"];
 
   for (const lang of ["en", "ru"]) {
@@ -194,7 +195,7 @@ ${header({ lang, here: "covers", langs, cta: stores.chrome ? [stores.chrome, t.g
 
   <section class="faq" id="faq"><div class="wrap narrow"><h2>${esc(t.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 
-  <section class="pair"><div class="wrap"><div class="pair-in"><div><h2>${esc(t.pairT)}</h2><p class="lead">${esc(t.pairX)}</p></div><a class="btn" href="${homeOf(lang)}">${esc(t.pairL)}</a></div></div></section>
+  <section class="pair"><div class="wrap"><div class="pair-in"><div><h2>${esc(t.pairT)}</h2><p class="lead">${esc(t.pairX)}</p></div><a class="btn" href="${shortsOf(lang)}">${esc(t.pairL)}</a></div></div></section>
 </main>
 ${footer({ lang, t: ui, email: cfg.email, indep: t.indep, privacy: "/covers-privacy.html" })}
 </body>

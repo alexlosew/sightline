@@ -35,5 +35,19 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
+  // Карточки на главной: сначала обычный YouTube, потом расширение включается само. Дальше решает человек.
+  if (!still) {
+    const auto = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      auto.unobserve(e.target);
+      setTimeout(() => { if (!e.target.dataset.touched) e.target.querySelector("input").checked = true; }, 1600);
+    }), { threshold: 0.6 });
+    document.querySelectorAll(".demo").forEach((d) => {
+      const box = d.querySelector("input");
+      box.checked = false;
+      box.addEventListener("change", () => { d.dataset.touched = "1"; });
+      auto.observe(d);
+    });
+  }
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 })();
